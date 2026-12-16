@@ -1,16 +1,16 @@
 {
   "frames": 7200,
   "duration": 300.0,
-  "size": 9438415,
-  "sha256": "50441e825bced7285b5ba6f0a82ddda11537f40c2ef555ae45e9342fb47da403",
+  "size": 9384601,
+  "sha256": "5196ac964f2ab6eed70ac5e5b5b3619c7a8f12b962e0edcf010f926bbe79d87c",
   "read_rate": "unlimited",
-  "decode_time": 8.3,
+  "decode_time": 9.3,
   "near_blank": [],
   "silences_end_and_duration": [],
-  "loudness": "-16.83",
-  "true_peak": "-1.53",
+  "loudness": "-16.79",
+  "true_peak": "-1.50",
   "streams": [
-    "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080, 153 kb/s, 24 fps, 24 tbr, 24",
+    "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080, 152 kb/s, 24 fps, 24 tbr, 24",
     "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 92 kb/s (default)"
   ]
 }

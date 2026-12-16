@@ -63,18 +63,19 @@ tests=read('tests')
 assert sum(t['tests'] for t in tests)==63 and not sum(t['failures']+t['errors']+t['skipped'] for t in tests)
 trial=read('film-openai')
 runs=trial['attempts']
-assert [r['sessionAfterClear']['used'] for r in runs]==[4,1]
+assert [r['sessionAfterClear']['used'] for r in runs]==[5]
+lookup=runs[0]['lookup']
+assert lookup['status']==200 and lookup['listed'] and lookup['model']=='gpt-6.3-astra' and lookup['candidates']==48
 assert all(r['sessionAfterClear']['configured']==[] for r in runs)
 records={k:v for r in runs for k,v in r['results'].items()}
-assert list(records)==['apiBrief','apiFollow','apiDoc','apiWriteFirst','apiWrite']
+assert list(records)==['apiBrief','apiFollow','apiDoc','apiWrite']
 for k,v in records.items():
-    assert v['provider']=='OPENAI' and v['model']=='gpt-4.1-mini'
+    assert v['provider']=='OPENAI' and v['model']=='gpt-6.3-astra'
     assert v['preview_sha256']==hashlib.sha256(trial['previewText'][k].encode('utf8')).hexdigest()
-assert [x['status'] for x in records.values()]==[200,200,200,409,200]
-assert [x.get('elapsedMs') for x in records.values()]==[4123,2882,558,None,1350]
-assert records['apiWriteFirst']['code']=='PLUS_OUTPUT'
-assert '목요일' in records['apiWrite']['draft']
+assert [x['status'] for x in records.values()]==[200]*4
+assert [x.get('elapsedMs') for x in records.values()]==[3943,1715,1709,3326]
+assert '공용 프린터 이용 안내문 공유 요청' in records['apiWrite']['draft'] and '목요일' in records['apiWrite']['draft']
 assert '내 차례 2건' in records['apiFollow']['draft']
 assert all(x in records['apiBrief']['draft'] for x in ('미완료 긴급 2건','내 차례 2건','30분'))
 printer(records['apiDoc'])
-print('63 test results verified. Archived OpenAI demo: 5 approvals, 4 accepted, 1 rejected by OMNIS, 2 sessions cleared. Offline check only.')
+print('63 test results verified. Archived OpenAI demo: GPT-6.3 Astra listed, 4 approvals, 4 accepted, 1 session cleared. Offline check only.')
