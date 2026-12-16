@@ -24,7 +24,7 @@ if [[ "$action" == update ]]; then
         *) echo '원본 Git 저장소 주소를 확인하세요.' >&2; exit 1 ;;
     esac
     git pull --ff-only origin feat/omnis-ai-studio-v3
-    python3 -I -B "$ROOT/mac/build_studio.py"
+    if [[ "${OMNIS_USE_LOCAL_BUILD:-0}" == 1 ]]; then python3 -I -B "$ROOT/mac/build_studio.py"; fi
     exec /bin/bash "$ROOT/mac/omnis.sh" start
 fi
 
@@ -32,7 +32,7 @@ if ! command -v python3 >/dev/null || ! python3 -I -c 'import sys; sys.exit(sys.
     echo 'Python 3.9 이상이 필요합니다. xcode-select --install 또는 brew install python 후 다시 실행하세요.' >&2
     exit 1
 fi
-if [[ "$action" == start && ( ! -f "$ROOT/mac/omnis.war" || ! -f "$ROOT/mac/release.json" ) ]]; then
+if [[ "${OMNIS_USE_LOCAL_BUILD:-0}" == 1 && "$action" == start && ( ! -f "$ROOT/mac/omnis.war" || ! -f "$ROOT/mac/release.json" ) ]]; then
     python3 -I -B "$ROOT/mac/build_studio.py"
 fi
 exec python3 -I -B "$ROOT/mac/launcher.py" "$action"

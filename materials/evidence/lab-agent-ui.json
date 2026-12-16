@@ -1,0 +1,31 @@
+[
+ {
+  "mode": "BRIEF",
+  "provider": "OLLAMA",
+  "ms": 854,
+  "sources": 6,
+  "status": 200
+ },
+ {
+  "mode": "TREND",
+  "provider": "OLLAMA",
+  "ms": 547,
+  "sources": 4,
+  "status": 200
+ },
+ {
+  "mode": "SEARCH",
+  "provider": "OLLAMA",
+  "ms": 550,
+  "sources": 3,
+  "status": 200
+ },
+ {
+  "mode": "DOCUMENT",
+  "provider": "OLLAMA",
+  "ms": 244,
+  "sources": 1,
+  "status": 200,
+  "width390": 390
+ }
+]

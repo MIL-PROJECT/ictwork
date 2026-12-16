@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="kr.ictwork.ai.plus.PlusQuestionsTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-15T10:19:05" hostname="ALEX50027319" time="0.037">
+  <properties/>
+  <testcase name="peopleRemainLocalEvenWhenModelSelectsTheSecondCandidate()" classname="kr.ictwork.ai.plus.PlusQuestionsTest" time="0.004"/>
+  <testcase name="pendingApprovalsCannotCiteReturnedDocuments()" classname="kr.ictwork.ai.plus.PlusQuestionsTest" time="0.001"/>
+  <testcase name="unsupportedOrUnverifiedClaimsAbstainWithoutLookupOrGeneration()" classname="kr.ictwork.ai.plus.PlusQuestionsTest" time="0.002"/>
+  <testcase name="todaysTotalsPrecedeTruncationAndCountTripleOverlapOnce()" classname="kr.ictwork.ai.plus.PlusQuestionsTest" time="0.014"/>
+  <testcase name="modelOnlySelectsAmongEligibleSourcesAndCannotChangeAggregates()" classname="kr.ictwork.ai.plus.PlusQuestionsTest" time="0.001"/>
+  <testcase name="malformedOrIncompleteRepliesKeepTheVerifiedAnswerAndPreviewExceptionsPropagate()" classname="kr.ictwork.ai.plus.PlusQuestionsTest" time="0.004"/>
+  <testcase name="scopedLookupsIgnoreForeignFocusAndUseOnlyCanonicalTerms()" classname="kr.ictwork.ai.plus.PlusQuestionsTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,18 @@
+{
+  "scenes": {
+    "11": 1.485,
+    "12": 11.411
+  },
+  "end": 19.382,
+  "calls": [
+    {
+      "mode": "WRITE",
+      "model": "qwen2.5:3b",
+      "provider": "OLLAMA",
+      "ms": 694,
+      "sources": 0,
+      "warning": "혼합 방식 · AI가 제목을 작성하고 본문에 입력한 요청과 기한을 유지했습니다."
+    }
+  ],
+  "omissions": []
+}

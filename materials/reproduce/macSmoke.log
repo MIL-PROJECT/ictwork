@@ -1,0 +1,15 @@
+ollama 37136
+BGE 0
+spring 21740
+OMNIS 로컬 자가진단 · 실행 중인 전용 서비스만 점검합니다.
+[PASS] 전용 MySQL 및 앱 스키마
+[PASS] 로그인 화면과 JavaScript, CSS
+[PASS] Qwen과 BGE 모델 목록
+[PASS] BGE 임베딩 생성
+[PASS] 완료된 색인에 동일 차원의 벡터 존재
+[PASS] 체험 계정 사용 가능
+[PASS] 독립 세션 로그인
+[PASS] 로컬 에이전트 요청
+[PASS] 문서 원문과 답변의 52건 + 32건 = 84건
+[PASS] 실제 Qwen 근거 선택
+[PASS] 진단 세션 종료

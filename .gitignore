@@ -35,3 +35,4 @@ src/frontend/public/excalidraw-assets/
 windows/downloads/
 mac/omnis.war
 mac/release.json
+!mac/bundled/omnis.war

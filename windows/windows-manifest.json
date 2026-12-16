@@ -1,0 +1,28 @@
+{
+  "version": "3.0.0",
+  "file": "OMNIS-AI-Plus-Studio-Setup.exe",
+  "bytes": 3331482865,
+  "sha256": "ccc3a53bf194db1017b7dd58f89eb70f72895c78257fc7aef256947182bf2440",
+  "parts": [
+    {
+      "name": "OMNIS-Studio-Windows.part01",
+      "bytes": 832870717,
+      "sha256": "ac5540dde73d9799064040e225fa6bd86aa6d9fa4676abae1725cc448ec13a4e"
+    },
+    {
+      "name": "OMNIS-Studio-Windows.part02",
+      "bytes": 832870717,
+      "sha256": "88d2c7ad12934f1767c6f4b2cc9ec3090316470af25ce08ae7711f2d96286461"
+    },
+    {
+      "name": "OMNIS-Studio-Windows.part03",
+      "bytes": 832870717,
+      "sha256": "7ecdd5671f2b945612cd0d2a50683809f6e30765eb08e95ad9d17b98a760c2cc"
+    },
+    {
+      "name": "OMNIS-Studio-Windows.part04",
+      "bytes": 832870714,
+      "sha256": "07247cc87559d7a321909079c7011fcf258fbf6427f065560fe1865893c83fb9"
+    }
+  ]
+}

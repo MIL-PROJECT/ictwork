@@ -1,0 +1,32 @@
+{
+  "scenes": {
+    "2": 1.469,
+    "3": 20.208,
+    "4": 28.51
+  },
+  "end": 40.812,
+  "calls": [
+    {
+      "mode": "BRIEF",
+      "model": "qwen2.5:3b",
+      "provider": "OLLAMA",
+      "ms": 9159,
+      "sources": 6,
+      "warning": null
+    },
+    {
+      "mode": "BRIEF",
+      "model": "qwen2.5:3b",
+      "provider": "OLLAMA",
+      "ms": 569,
+      "sources": 2,
+      "warning": null
+    }
+  ],
+  "omissions": [
+    [
+      8.524,
+      16.534000000000002
+    ]
+  ]
+}

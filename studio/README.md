@@ -9,7 +9,7 @@ git clone --branch feat/omnis-ai-studio-v3 https://github.com/MIL-PROJECT/ictwor
 cd ictwork
 ```
 
-Mac은 [mac 안내](../mac/README.md)에 따라 JDK 17, Node.js, pnpm, Python을 준비한 후 `bash mac/omnis.sh start`로 시작합니다. 최초 로컬 빌드와 모델 설치에 시간이 걸립니다. `bash mac/omnis.sh check`로 진단합니다. 개발용 프로필을 따로 사용하며 macOS 실기기 기동은 검증하지 않았습니다.
+Mac은 [mac 안내](../mac/README.md)에 따라 Python 3.9 이상을 준비한 후 `bash mac/omnis.sh start`로 시작합니다. 배포 WAR가 포함돼 있습니다. 최초 도구와 모델 설치에 시간이 걸립니다. `bash mac/omnis.sh check`로 진단합니다. 개발용 프로필을 따로 사용하며 macOS 실기기 기동은 검증하지 않았습니다.
 
 Windows PowerShell에서는 JDK 17과 Node.js, pnpm을 준비하고 다음 명령으로 웹 화면과 서버를 하나의 WAR로 빌드합니다.
 
@@ -48,4 +48,6 @@ python mac/test_selfcheck.py
 
 [합성 문항과 집계 내역](cases.json) · [평가 코드](../plus/agent30_eval.py) · [합성 데이터](../src/backend/src/main/resources/db/plus) · [서버](../src/backend/src/main/kotlin/kr/ictwork/ai/plus) · [웹 화면](../src/frontend/src/components/plus)
 
-과제 원본, 실명과 학번, 개인 환경 설정, 실행 로그, 모델 가중치, 설치 바이너리와 사용자의 DB는 공개용 브랜치에서 제외했습니다. plus 아래 패키징과 장애 시험 코드는 전용 실험 경로 및 별도 런타임을 전제로 합니다. 일반 실행 단계에는 필요하지 않습니다.
+[발표와 보고서](../materials/work) · [평가 원본](../materials/evidence) · [재검산 및 실행 로그](../materials/reproduce) · [Windows 설치](../windows/README.md)
+
+이 브랜치의 과제 및 실험 자료는 당시 경로와 실행 조건을 보존했습니다. plus 아래 패키징과 장애 시험 코드는 전용 실험 경로 및 별도 런타임을 전제로 합니다. 일반 실행 단계에는 필요하지 않습니다. 개인 DB와 계정 설정, API 키는 포함하지 않습니다.

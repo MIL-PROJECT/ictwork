@@ -1,0 +1,135 @@
+{
+ "name": "사내 IT 로컬 사무실 좌석 e4d48e.txt",
+ "first": {
+  "provider": "OLLAMA",
+  "model": "qwen2.5:3b",
+  "elapsedMs": 438,
+  "mode": "DOCUMENT",
+  "draft": "자작나무 회의실의 예약 가능 좌석은 18석입니다. [1]",
+  "actions": [
+   "AI가 먼저 확인하도록 고른 근거 [1] 사내 IT 로컬 사무실 좌석 e4d48e.txt · 1행",
+   "인용한 행을 원문과 대조하세요. ‘지난주’ 같은 표현은 문서 작성 시점 기준입니다."
+  ],
+  "warning": null,
+  "sources": [
+   {
+    "title": "사내 IT 로컬 사무실 좌석 e4d48e.txt · 1행",
+    "detail": "자작나무 회의실의 예약 가능 좌석은 18석입니다.",
+    "href": "/department/docs?box=5&file=1750007"
+   }
+  ],
+  "facts": [
+   {
+    "label": "검색 범위",
+    "value": "사내 IT 예시 및 로컬 지정 문서"
+   },
+   {
+    "label": "검색 대상 본문",
+    "value": "7건"
+   },
+   {
+    "label": "일치 문서",
+    "value": "1건"
+   },
+   {
+    "label": "인용 구절",
+    "value": "1개"
+   }
+  ],
+  "trace": [
+   {
+    "tool": "DOCUMENT",
+    "label": "문서 본문",
+    "count": 1,
+    "ms": 22
+   }
+  ],
+  "scope": "현재 계정의 사무 자료를 다시 조회했습니다. 번호는 원문 또는 집계에 포함된 사례입니다. 주제어 ‘좌석’ 예시 6종과 ‘사내 IT 로컬’로 지정한 문서에서 찾았습니다."
+ },
+ "external": 400,
+ "hidden": {
+  "provider": "LOCAL",
+  "model": "local",
+  "elapsedMs": 31,
+  "mode": "DOCUMENT",
+  "draft": "문서 본문 · 현재 권한으로 검증된 문서에서 질문에 맞는 구절을 찾지 못했습니다.",
+  "actions": [
+   "현재 권한으로 검증된 문서에서 질문에 맞는 구절을 찾지 못했습니다."
+  ],
+  "warning": "근거가 없어 모델 호출을 생략했습니다.",
+  "sources": [],
+  "facts": [
+   {
+    "label": "검색 범위",
+    "value": "사내 IT 예시 및 로컬 지정 문서"
+   },
+   {
+    "label": "검색 대상 본문",
+    "value": "6건"
+   },
+   {
+    "label": "일치 문서",
+    "value": "0건"
+   },
+   {
+    "label": "인용 구절",
+    "value": "0개"
+   }
+  ],
+  "trace": [
+   {
+    "tool": "DOCUMENT",
+    "label": "문서 본문",
+    "count": 0,
+    "ms": 14
+   }
+  ],
+  "scope": "현재 계정의 사무 자료를 다시 조회했습니다. 번호는 원문 또는 집계에 포함된 사례입니다. 주제어 ‘좌석’"
+ },
+ "restored": {
+  "provider": "OLLAMA",
+  "model": "qwen2.5:3b",
+  "elapsedMs": 185,
+  "mode": "DOCUMENT",
+  "draft": "자작나무 회의실의 예약 가능 좌석은 18석입니다. [1]",
+  "actions": [
+   "AI가 먼저 확인하도록 고른 근거 [1] 사내 IT 로컬 사무실 좌석 e4d48e.txt · 1행",
+   "인용한 행을 원문과 대조하세요. ‘지난주’ 같은 표현은 문서 작성 시점 기준입니다."
+  ],
+  "warning": null,
+  "sources": [
+   {
+    "title": "사내 IT 로컬 사무실 좌석 e4d48e.txt · 1행",
+    "detail": "자작나무 회의실의 예약 가능 좌석은 18석입니다.",
+    "href": "/department/docs?box=5&file=1750007"
+   }
+  ],
+  "facts": [
+   {
+    "label": "검색 범위",
+    "value": "사내 IT 예시 및 로컬 지정 문서"
+   },
+   {
+    "label": "검색 대상 본문",
+    "value": "7건"
+   },
+   {
+    "label": "일치 문서",
+    "value": "1건"
+   },
+   {
+    "label": "인용 구절",
+    "value": "1개"
+   }
+  ],
+  "trace": [
+   {
+    "tool": "DOCUMENT",
+    "label": "문서 본문",
+    "count": 1,
+    "ms": 32
+   }
+  ],
+  "scope": "현재 계정의 사무 자료를 다시 조회했습니다. 번호는 원문 또는 집계에 포함된 사례입니다. 주제어 ‘좌석’ 예시 6종과 ‘사내 IT 로컬’로 지정한 문서에서 찾았습니다."
+ }
+}

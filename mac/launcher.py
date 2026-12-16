@@ -120,14 +120,17 @@ def digest(path):
 
 
 def release():
-    spec = read(HERE / "release.json")
+    local = os.environ.get("OMNIS_USE_LOCAL_BUILD") == "1"
+    folder = HERE if local else HERE / "bundled"
+    spec = read(folder / "release.json")
     sha = spec["sha256"]
-    check(spec["version"] == "3.0.0" and spec.get("origin") == "local-build"
+    expected_origin = "local-build" if local else "studio-release"
+    check(spec["version"] == "3.0.0" and spec.get("origin") == expected_origin
           and re.fullmatch("[a-f0-9]{64}", sha),
-          "소스 빌드 기록이 올바르지 않습니다. python3 mac/build_studio.py로 다시 빌드하세요.")
-    bundled = Path(os.environ.get("OMNIS_WAR_PATH") or HERE / "omnis.war")
+          "빌드 정보가 올바르지 않습니다. 해당 브랜치의 파일을 확인하세요.")
+    bundled = Path(os.environ.get("OMNIS_WAR_PATH") or folder / "omnis.war")
     check(bundled.is_file() and digest(bundled) == sha,
-          "WAR가 없거나 파일이 손상되었습니다. python3 mac/build_studio.py로 다시 빌드하세요.")
+          "WAR가 없거나 파일이 손상되었습니다. 빌드 방식과 SHA-256을 확인하세요.")
     war = CACHE / (sha + ".war")
     if not war.is_file() or digest(war) != sha:
         with tempfile.TemporaryDirectory(dir=CACHE) as folder:

@@ -1,0 +1,90 @@
+{
+ "file": "p32.pdf",
+ "sha256": "097f7cf75991bab85e7b06af8aa16636401bb596a662215ba8f4e26e947eb7a2",
+ "pages": [
+  {
+   "page": 1,
+   "hangul": 151,
+   "minSize": 12.0,
+   "images": 0,
+   "outside": 0
+  },
+  {
+   "page": 2,
+   "hangul": 136,
+   "minSize": 12.0,
+   "images": 1,
+   "outside": 0
+  },
+  {
+   "page": 3,
+   "hangul": 206,
+   "minSize": 12.0,
+   "images": 1,
+   "outside": 0
+  },
+  {
+   "page": 4,
+   "hangul": 272,
+   "minSize": 12.0,
+   "images": 0,
+   "outside": 0
+  },
+  {
+   "page": 5,
+   "hangul": 117,
+   "minSize": 12.0,
+   "images": 2,
+   "outside": 0
+  },
+  {
+   "page": 6,
+   "hangul": 156,
+   "minSize": 12.0,
+   "images": 1,
+   "outside": 0
+  },
+  {
+   "page": 7,
+   "hangul": 217,
+   "minSize": 12.0,
+   "images": 0,
+   "outside": 0
+  },
+  {
+   "page": 8,
+   "hangul": 275,
+   "minSize": 12.0,
+   "images": 0,
+   "outside": 0
+  },
+  {
+   "page": 9,
+   "hangul": 263,
+   "minSize": 12.0,
+   "images": 0,
+   "outside": 0
+  },
+  {
+   "page": 10,
+   "hangul": 182,
+   "minSize": 12.0,
+   "images": 1,
+   "outside": 0
+  },
+  {
+   "page": 11,
+   "hangul": 264,
+   "minSize": 12.0,
+   "images": 0,
+   "outside": 0
+  },
+  {
+   "page": 12,
+   "hangul": 297,
+   "minSize": 12.0,
+   "images": 0,
+   "outside": 0
+  }
+ ]
+}

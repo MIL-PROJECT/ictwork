@@ -1,0 +1,34 @@
+[
+  {
+    "case": "blocked requests without keys and invalid local listing"
+  },
+  {
+    "case": "live local echo",
+    "message": "모델 응답 확인 · OK · 382 ms\n\nOllama · qwen2.5:3b"
+  },
+  {
+    "case": "external preview only, selection and revocation",
+    "provider": "OPENAI",
+    "models": 9,
+    "default": "gpt-6.3-astra"
+  },
+  {
+    "case": "external preview only, selection and revocation",
+    "provider": "ANTHROPIC",
+    "models": 8,
+    "default": "claude-fable-5-2"
+  },
+  {
+    "case": "external preview only, selection and revocation",
+    "provider": "GEMINI",
+    "models": 9,
+    "default": "gemini-4-carbon"
+  },
+  {
+    "case": "UI only intercepted list + auth error + successful echo",
+    "mocked": 3
+  },
+  {
+    "case": "390 px viewport and launcher picker"
+  }
+]

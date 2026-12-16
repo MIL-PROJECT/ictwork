@@ -1,0 +1,14 @@
+[
+  "OPENAI session isolation, preview, masking, clear",
+  "ANTHROPIC session isolation, preview, masking, clear",
+  "GEMINI session isolation, preview, masking, clear",
+  "unsupported mode, empty question, oversize, unsupported provider",
+  "ASK direct answer and evidence",
+  "change vote without double counting",
+  "OPENAI masked key form + unconfirmed preview only",
+  "ANTHROPIC masked key form + unconfirmed preview only",
+  "GEMINI masked key form + unconfirmed preview only",
+  "WRITE original deadline and exact draft insertion, no submission",
+  "REPLY carries original context and creates a draft, no sending",
+  "390px phone layout and diagram count"
+]

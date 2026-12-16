@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="kr.ictwork.ai.plus.OfficeRetrievalTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-15T10:19:04" hostname="ALEX50027319" time="0.328">
+  <properties/>
+  <testcase name="질문별 절차와 분류 및 가변 교육 일자를 찾는다()" classname="kr.ictwork.ai.plus.OfficeRetrievalTest" time="0.012"/>
+  <testcase name="제목 위조와 본문에 추가한 지시나 개인정보는 문서 전체를 제외한다()" classname="kr.ictwork.ai.plus.OfficeRetrievalTest" time="0.001"/>
+  <testcase name="본문 수치와 장소별 근거를 원문 그대로 인용한다()" classname="kr.ictwork.ai.plus.OfficeRetrievalTest" time="0.003"/>
+  <testcase name="관련 없는 질문이나 일부 단어만 겹치는 질문에 인용하지 않는다()" classname="kr.ictwork.ai.plus.OfficeRetrievalTest" time="0.003"/>
+  <testcase name="localOfficeFilesAreExplicitAndLinesKeepTheirPosition()" classname="kr.ictwork.ai.plus.OfficeRetrievalTest" time="0.001"/>
+  <testcase name="공유 취소와 조상 휴지통은 다음 검색에서 원문을 읽기 전에 차단한다()" classname="kr.ictwork.ai.plus.OfficeRetrievalTest" time="0.297"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

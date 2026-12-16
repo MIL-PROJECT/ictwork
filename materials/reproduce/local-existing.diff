@@ -1,0 +1,470 @@
+diff --git a/desktop/main.cjs b/desktop/main.cjs
+index df97a6c..df8ce63 100644
+--- a/desktop/main.cjs
++++ b/desktop/main.cjs
+@@ -16,8 +16,11 @@ const resources = development ? path.resolve(process.env.OMNIS_DEV_RESOURCES) :
+ const developmentOrigin = development ? new URL(process.env.OMNIS_DEV_URL).origin : null;
+ const pathHelper = path.join(development ? path.join(resources, 'app') : __dirname, 'windows-ansi.exe');
+ const customProfile = app.commandLine.getSwitchValue('user-data-dir');
++const plusEdition = !development && fs.existsSync(path.join(resources, 'plus.flag'));
+ const bundledFinalDataset = fs.existsSync(path.join(resources, 'final-db/manifest.json'));
+-const profile = customProfile ? path.resolve(customProfile) : development ? path.resolve(__dirname, '../output/dev/profile') : path.join(app.getPath('appData'), bundledFinalDataset ? 'OMNIS Desktop Final' : 'OMNIS Desktop Main');
++const studio = plusEdition && fs.existsSync(path.join(resources, 'studio.flag'));
++const profile = plusEdition ? path.join(app.getPath('appData'), studio ? 'OMNIS AI Plus Studio' : 'OMNIS AI Plus') :
++  customProfile ? path.resolve(customProfile) : development ? path.resolve(__dirname, '../output/dev/profile') : path.join(app.getPath('appData'), bundledFinalDataset ? 'OMNIS Desktop Final' : 'OMNIS Desktop Main');
+ app.setPath('userData', profile);
+ const state = path.join(profile, 'service');
+ const data = path.join(state, 'mysql-data');
+@@ -28,6 +31,7 @@ const demoHash = '$2b$12$yk3bmg6ARaWcA.OpWOIw2O3qMsEMtghYpzecJw58Td8xB2fG/RxXu';
+ const seedHash = '$2a$10$OZda4fvZaA5H42SMfEp0.enXwl2cqzAflMS4D9PQgDEteVwMA6NQm';
+ let window;
+ let backend;
++let inference;
+ let database;
+ let mysqlPort;
+ let credentials;
+@@ -108,6 +112,7 @@ function status(title, detail = '') {
+ }
+ 
+ async function start() {
++  if (plusEdition && bundledFinalDataset) throw new Error('AI+는 독립 시연 DB만 사용합니다.');
+   fs.mkdirSync(state, { recursive: true });
+   const config = path.join(state, 'credentials.json');
+   if (!fs.existsSync(config)) {
+@@ -119,7 +124,18 @@ async function start() {
+     throw new Error('Invalid desktop database configuration');
+   }
+ 
+-  status('OMNIS 시작 중', '시연 데이터베이스를 준비하고 있습니다.');
++  let llmPort;
++  if (plusEdition) {
++    llmPort = await freePort();
++    const home = path.join(state, 'inference');
++    fs.mkdirSync(home, { recursive: true });
++    inference = run(path.join(resources, 'ollama', 'ollama.exe'), ['serve'], 'inference.log', {
++      ...process.env, HOME: home, USERPROFILE: home, OLLAMA_HOST: '127.0.0.1:' + llmPort,
++      OLLAMA_MODELS: path.join(resources, 'models'), OLLAMA_NO_CLOUD: '1', OLLAMA_NOPRUNE: '1',
++      OLLAMA_MAX_LOADED_MODELS: '1', OLLAMA_NUM_PARALLEL: '1', OLLAMA_CONTEXT_LENGTH: '4096', OLLAMA_KEEP_ALIVE: '10m',
++    });
++  }
++  status(plusEdition ? 'OMNIS AI+ 시작 중' : 'OMNIS 시작 중', '시연 데이터베이스를 준비하고 있습니다.');
+   const initialized = path.join(state, 'mysql-initialized');
+   if (!fs.existsSync(initialized)) {
+     await writeMysqlOptions();
+@@ -195,7 +211,15 @@ async function start() {
+   const webPort = development ? Number(process.env.OMNIS_DEV_BACKEND_PORT) : await freePort();
+   const origin = 'http://127.0.0.1:' + webPort;
+   backend = run(java, [
++    ...(plusEdition ? ['-Xmx640m', '-XX:ActiveProcessorCount=4', '-Dfile.encoding=UTF-8'] : []),
+     '-jar', war, '--server.address=127.0.0.1', '--server.port=' + webPort, '--spring.profiles.active=demo',
++    ...(plusEdition ? [
++      '--spring.flyway.locations=classpath:db/migration,classpath:db/seed,classpath:db/plus',
++      '--ictwork.ai.enabled=true', '--ictwork.ai.provider=LOCAL', '--ictwork.plus.enabled=true',
++      ...(studio ? ['--ictwork.plus.cloud-enabled=true'] : []),
++      '--ictwork.review.enabled=true', '--ictwork.review.variant=A', '--ictwork.review.model=qwen2.5:3b',
++      '--ictwork.review.port=' + llmPort,
++    ] : []),
+   ], 'spring.log', {
+     ...process.env,
+     SPRING_DATASOURCE_URL: 'jdbc:mysql://127.0.0.1:' + mysqlPort + '/ictwork?connectionTimeZone=%2B09:00&forceConnectionTimeZoneToSession=true&preserveInstants=false&characterEncoding=UTF-8',
+@@ -216,10 +240,18 @@ async function start() {
+   // Provision only the unchanged synthetic account from the demo seed.
+   await check(client('mysql', ['--database=ictwork', '--execute=' +
+     "UPDATE account SET password_hash='" + demoHash + "', password_change_required=FALSE " +
+-    "WHERE login_id='bn1-co1-admin' AND password_hash='" + seedHash + "'"], credentials.root),
++    (plusEdition ? "WHERE login_id IN ('bn1-co1-admin','sysadmin')" : "WHERE login_id='bn1-co1-admin'") +
++    " AND password_hash='" + seedHash + "'"], credentials.root),
+   'Demo account setup');
+ 
+   const uiOrigin = developmentOrigin ?? origin;
++  if (plusEdition) {
++    window.webContents.setWindowOpenHandler(({url}) => {
++      if (new URL(url).origin === uiOrigin) void window.loadURL(url).catch(() => {});
++      return { action: 'deny' };
++    });
++    window.on('page-title-updated', (event) => event.preventDefault());
++  }
+   window.webContents.on('will-navigate', (event, target) => {
+     if (new URL(target).origin !== uiOrigin) event.preventDefault();
+   });
+@@ -232,6 +264,13 @@ async function start() {
+ }
+ 
+ async function shutdown() {
++  if (inference?.child.pid && inference.child.exitCode === null && !inference.child.killed) {
++    // Only this profile's server and its child runner belong to this app.
++    try {
++      execFileSync('taskkill.exe', ['/PID', String(inference.child.pid), '/T', '/F'], { windowsHide: true, timeout: 6000 });
++    } catch { inference.child.kill(); }
++    await Promise.race([inference.done, delay(2500)]);
++  }
+   if (backend) {
+     backend.child.kill();
+     await Promise.race([backend.done, delay(3000)]);
+@@ -268,7 +307,7 @@ if (!app.requestSingleInstanceLock()) {
+   void app.whenReady().then(() => {
+     window = new BrowserWindow({
+       show: !(development && process.env.OMNIS_DEV_HEADLESS === '1'),
+-      width: 1440, height: 950, title: 'OMNIS', icon: path.join(__dirname, 'omnis.ico'),
++      width: 1440, height: 950, title: studio ? 'OMNIS AI+ Studio' : plusEdition ? 'OMNIS AI+  ·  로컬 체험판' : 'OMNIS', icon: path.join(__dirname, 'omnis.ico'),
+       webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
+     });
+     window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+diff --git a/src/backend/src/main/kotlin/kr/ictwork/approval/ApprovalService.kt b/src/backend/src/main/kotlin/kr/ictwork/approval/ApprovalService.kt
+index f6f5743..3062863 100644
+--- a/src/backend/src/main/kotlin/kr/ictwork/approval/ApprovalService.kt
++++ b/src/backend/src/main/kotlin/kr/ictwork/approval/ApprovalService.kt
+@@ -248,6 +248,7 @@ data class DocListItem(
+  */
+ @Service
+ class ApprovalService(
++    private val reviewPolicy: kr.ictwork.ai.review.ReviewPolicy,
+     private val accessPolicy: AccessPolicy,
+     private val docRepository: ApprovalDocRepository,
+     private val stepRepository: ApprovalStepRepository,
+@@ -524,6 +525,9 @@ class ApprovalService(
+     // ---------- 내부 ----------
+ 
+     private fun createSteps(doc: ApprovalDoc, steps: List<StepInput>) {
++        if (doc.docType == DocTypes.COMPLETE && reviewPolicy.requiresSecondReviewer(doc.workItemId) && (steps.size < 2 || steps.last().accountId == doc.drafterAccountId)) {
++            throw badRequest("SECOND_REVIEW_REQUIRED", "지원실 검토 모드에서는 다른 결재자가 완료를 승인해야 합니다.")
++        }
+         if (steps.isEmpty()) throw badRequest("STEPS_REQUIRED", "결재 경로에 한 명 이상 넣어야 합니다(본인만 넣으면 바로 처리됩니다).")
+         StepKinds.problem(steps.map { it.kind })?.let { throw badRequest("STEPS_INVALID", it) }
+         if (steps.map { it.accountId }.toSet().size != steps.size) throw badRequest("STEPS_INVALID", "같은 사람을 결재 경로에 두 번 넣을 수 없습니다.")
+diff --git a/src/backend/src/main/kotlin/kr/ictwork/work/WorkServices.kt b/src/backend/src/main/kotlin/kr/ictwork/work/WorkServices.kt
+index 2ea5592..e1c9d78 100644
+--- a/src/backend/src/main/kotlin/kr/ictwork/work/WorkServices.kt
++++ b/src/backend/src/main/kotlin/kr/ictwork/work/WorkServices.kt
+@@ -377,6 +377,7 @@ class WorkRequestService(
+ @Service
+ @Transactional(isolation = Isolation.READ_COMMITTED)
+ class WorkItemService(
++    private val reviewPolicy: kr.ictwork.ai.review.ReviewPolicy,
+     private val accessPolicy: AccessPolicy,
+     private val workItemRepository: WorkItemRepository,
+     private val workRequestRepository: WorkRequestRepository,
+@@ -490,6 +491,7 @@ class WorkItemService(
+     fun setAutoComplete(loginId: String, id: Long, input: AutoCompleteInput) {
+         val (actor, item) = processable(loginId, id, input.version)
+         requireStatus(item, WorkStatuses.PLANNED)
++        if (input.autoComplete && reviewPolicy.requiresSecondReviewer(id)) throw badRequest("SECOND_REVIEW_REQUIRED", "검토한 건은 다른 결재자의 완료 승인이 필요합니다.")
+         item.autoComplete = input.autoComplete
+         item.autoCompleteAt = if (input.autoComplete) item.endAt() else null
+         item.autoCompleteByAccountId = if (input.autoComplete) actor.account.id else null
+@@ -565,6 +567,7 @@ class WorkItemService(
+     fun autoComplete(id: Long) {
+         val item = workItemRepository.findById(id).orElse(null) ?: return
+         val at = item.autoCompleteAt ?: return
++        if (reviewPolicy.requiresSecondReviewer(id)) return
+         if (item.status != WorkStatuses.PLANNED || !item.autoComplete || at.isAfter(workActions.now())) return
+         if (approvalService.docsOfWorkItem(id).any { it.status == DocStatuses.IN_PROGRESS }) return
+         val enabler = item.autoCompleteByAccountId?.let { accountRepository.findById(it).orElse(null) }
+diff --git a/src/backend/src/main/kotlin/kr/ictwork/work/WorkSupport.kt b/src/backend/src/main/kotlin/kr/ictwork/work/WorkSupport.kt
+index c05edd4..1098a3d 100644
+--- a/src/backend/src/main/kotlin/kr/ictwork/work/WorkSupport.kt
++++ b/src/backend/src/main/kotlin/kr/ictwork/work/WorkSupport.kt
+@@ -153,6 +153,7 @@ class WorkAccess(
+  */
+ @Component
+ class PlanRules(
++    private val reviewPolicy: kr.ictwork.ai.review.ReviewPolicy,
+     private val personnelRepository: PersonnelRepository,
+     private val equipmentRepository: EquipmentRepository,
+     private val workPlanSlotRepository: WorkPlanSlotRepository,
+@@ -162,6 +163,7 @@ class PlanRules(
+ ) {
+     /** itemId: 계획을 세우는 처리 건(업무 등록처럼 아직 없으면 null) */
+     fun validate(plan: PlanInput, rosterScope: Set<Long>, itemId: Long?, excludeDocId: Long?) {
++        if (plan.autoComplete && reviewPolicy.requiresSecondReviewer(itemId)) throw badRequest("SECOND_REVIEW_REQUIRED", "지원실 검토 모드에서는 자동 완료를 사용할 수 없습니다.")
+         if (plan.slots.isEmpty() || plan.slots.size > 20) throw badRequest("PLAN_SLOTS_INVALID", "계획 칸은 1~20개로 정합니다.")
+         val people = personnelRepository.findAllById(plan.slots.flatMap { it.personnelIds }.toSet()).associateBy { checkNotNull(it.id) }
+         val equipment = equipmentRepository.findAllById(plan.slots.flatMap { it.equipmentIds }.toSet()).associateBy { checkNotNull(it.id) }
+diff --git a/src/frontend/src/components/ai/AiWorkbench.tsx b/src/frontend/src/components/ai/AiWorkbench.tsx
+index 04b79af..f88dcdf 100644
+--- a/src/frontend/src/components/ai/AiWorkbench.tsx
++++ b/src/frontend/src/components/ai/AiWorkbench.tsx
+@@ -1,8 +1,10 @@
+ import { analyzeWork, type AnalysisFeature, type AnalysisResult } from "@/api/aiAnalysis";
++import { apiFetch } from "@/api/client";
+ import { AiIcon, LegacyBuildIcon, SearchIcon, PieChartIcon } from "@/icons";
+ import { useEffect, useRef, useState, type FormEvent } from "react";
+ import { useTranslation } from "react-i18next";
+ import { Link } from "react-router";
++import ReviewQueue, { LexicalTriageNote } from "./ReviewQueue";
+ 
+ const features = [
+   { key: "SUMMARY", icon: PieChartIcon }, { key: "TRIAGE", icon: AiIcon },
+@@ -18,6 +20,16 @@ export default function AiWorkbench({ disabled }: { disabled: boolean }) {
+   const pending = useRef<AbortController | null>(null);
+   const epoch = useRef(0);
+   useEffect(() => () => { epoch.current++; pending.current?.abort(); }, []);
++  // 접수 건 영향 검토 진입점·어휘 안내는 서버 설정이 켜졌다고 확인될 때만 (처음·꺼짐·구서버 404·오류는 숨기고 접수 목록도 읽지 않음)
++  const [reviewEnabled, setReviewEnabled] = useState(false);
++  useEffect(() => {
++    const controller = new AbortController();
++    apiFetch<{ enabled?: unknown } | null>("/api/ai/review/config", { signal: controller.signal }).then(
++      config => { if (!controller.signal.aborted) setReviewEnabled(config?.enabled === true); },
++      () => { if (!controller.signal.aborted) setReviewEnabled(false); },
++    );
++    return () => controller.abort();
++  }, []);
+   function invalidate() { epoch.current++; pending.current?.abort(); setResult(null); setError(""); setBusy(false); }
+   function choose(next: AnalysisFeature) { invalidate(); setFeature(next); }
+   async function submit(event: FormEvent) {
+@@ -39,12 +51,15 @@ export default function AiWorkbench({ disabled }: { disabled: boolean }) {
+     <div className="ai-analysis-features" role="group" aria-label={t("analysis.features")}>
+       {features.map(({ key, icon: Icon }) => <button type="button" key={key} aria-pressed={key === feature} onClick={() => choose(key)}><Icon aria-hidden /><span>{t(`analysis.${key}.label`)}</span></button>)}
+     </div>
++    {/* 실제 접수 대기 건으로 가는 영향 검토 진입점 (기존 접수 목록 API, 최대 3건) */}
++    {reviewEnabled && <ReviewQueue />}
+     <div className="ai-analysis-layout">
+       <form className="ai-analysis-input omnis-panel" onSubmit={event => void submit(event)}>
+         <div className="ai-analysis-fields custom-scrollbar">
+           <h2>{t(`analysis.${feature}.label`)}</h2><p>{t(`analysis.${feature}.description`)}</p>
+           {needsTitle && <label>{t("analysis.title")}<input value={title} minLength={2} maxLength={200} required onChange={e => { invalidate(); setTitle(e.target.value); }} placeholder={t("analysis.titlePlaceholder")} /></label>}
+           {feature === "TRIAGE" && <><label>{t("analysis.symptoms")}<textarea rows={3} maxLength={2000} value={description} onChange={e => { invalidate(); setDescription(e.target.value); }} /></label><label>{t("analysis.impact")}<input maxLength={500} value={serviceImpact} onChange={e => { invalidate(); setImpact(e.target.value); }} /></label></>}
++          {reviewEnabled && feature === "TRIAGE" && <LexicalTriageNote />}
+           <p className="ai-analysis-note">{t("analysis.rulesHelp")}</p>
+         </div>
+         <div className="ai-analysis-submit"><button type="submit" disabled={disabled || busy || needsTitle && title.trim().length < 2}>{busy ? t("analysis.running") : t("analysis.run")}</button>{busy && <button type="button" onClick={invalidate}>{t("input.cancel")}</button>}</div>
+diff --git a/src/frontend/src/components/auth/SignInForm.tsx b/src/frontend/src/components/auth/SignInForm.tsx
+index 8eba227..4cad8b3 100644
+--- a/src/frontend/src/components/auth/SignInForm.tsx
++++ b/src/frontend/src/components/auth/SignInForm.tsx
+@@ -33,6 +33,20 @@ export default function SignInForm() {
+   // failed: 아이디·비밀번호가 틀림(입력 칸 표시), error: 그 밖의 오류
+   const [error, setError] = useState<"failed" | "error" | null>(null);
+   const [submitting, setSubmitting] = useState(false);
++  const plusDemo = import.meta.env.VITE_OMNIS_PLUS === "demo" && window.location.hostname === "127.0.0.1";
++  const openSample = async () => {
++    setSubmitting(true);
++    setError(null);
++    try {
++      // Public demo credentials, stripped by Vite in a standard build.
++      await signIn("bn1-co1-admin", "Local-Demo-Init!26");
++      navigate("/ai", { replace: true });
++    } catch (err) {
++      setError(err instanceof ApiError && err.status === 401 ? "failed" : "error");
++    } finally {
++      setSubmitting(false);
++    }
++  };
+ 
+   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+     e.preventDefault();
+@@ -73,6 +87,17 @@ export default function SignInForm() {
+               </p>
+             )}
+           </div>
++          {plusDemo && (
++            <div className="mb-5 rounded-2xl bg-brand-50 p-4 dark:bg-brand-500/10">
++              <button type="button" data-testid="plus-sample" disabled={submitting} onClick={openSample}
++                className="w-full rounded-xl bg-brand-600 py-3 text-sm font-bold text-white transition hover:bg-brand-700 disabled:opacity-60">
++                AI+ 체험 시작
++              </button>
++              <p className="mt-2 text-center text-xs text-gray-600 dark:text-gray-300">
++                가상 업무 데이터 · 내 PC에서 실행 · 실제 정보 입력 금지
++              </p>
++            </div>
++          )}
+           <form onSubmit={handleSubmit}>
+             <div className="space-y-[18px]">
+               <div>
+diff --git a/src/frontend/src/layout/AppHeader.tsx b/src/frontend/src/layout/AppHeader.tsx
+index e9384a1..629b7c3 100644
+--- a/src/frontend/src/layout/AppHeader.tsx
++++ b/src/frontend/src/layout/AppHeader.tsx
+@@ -3,6 +3,7 @@
+ import { BrandEmblem } from "@/components/brand/BrandEmblem";
+ 
+ import AssistButton from "@/components/assist/AssistButton";
++import PlusLauncher from "@/components/plus/PlusLauncher";
+ import { ThemeToggleButton } from "@/components/common/ThemeToggleButton";
+ import NotificationDropdown from "@/components/header/NotificationDropdown";
+ import UserDropdown from "@/components/header/UserDropdown";
+@@ -121,6 +122,8 @@ const AppHeader: React.FC = () => {
+         >
+           <div className="flex items-center gap-2 2xsm:gap-2.5">
+             <HeaderPills />
++            {/* AI+ (plus/CONTRACT.md): 일반 화면 어디서든. 화면에 맞는 모드를 추천하고 처리 건 상세에서는 그 건만 브리핑 */}
++            <PlusLauncher />
+             {/* AI 업무지원 (REQ-C01): 모든 화면. 어느 메뉴에서든 패널을 열어 질문한다 */}
+             <AssistButton />
+             {/* <!-- Dark Mode Toggler --> */}
+diff --git a/src/frontend/src/pages/Ai/AiChat.tsx b/src/frontend/src/pages/Ai/AiChat.tsx
+index 345db86..bbe1e17 100644
+--- a/src/frontend/src/pages/Ai/AiChat.tsx
++++ b/src/frontend/src/pages/Ai/AiChat.tsx
+@@ -16,6 +16,9 @@ import { nextLocalId, useAiAsk } from "@/components/ai/useAiAsk";
+ import ProposalButtons from "@/components/assist/ProposalButtons";
+ import PageMeta from "@/components/common/PageMeta";
+ import AiWorkbench from "@/components/ai/AiWorkbench";
++import PlusHome from "@/components/plus/PlusHome";
++import { UI_COPY, plusLang } from "@/components/plus/plusModes";
++import { usePlusConfig } from "@/components/plus/usePlusEnabled";
+ import useViewportPanel from "@/hooks/useViewportPanel";
+ import { useAssist } from "@/context/AssistContext";
+ import { AiIcon, AlertHexaIcon, InfoIcon } from "@/icons";
+@@ -40,11 +43,15 @@ const DISCARD_TRIES = 5; // 빈 대화 지우기를 1초 간격으로 몇 번까
+  */
+ export default function AiChat() {
+   const { t } = useTranslation("ai");
+-  const { t: tc } = useTranslation();
++  const { t: tc, i18n } = useTranslation();
+   const { t: tf } = useTranslation("frameAdmin");
+   const { state: busy, ask, stop } = useAiAsk();
+   const { ref: viewportRef, height: panelHeight } = useViewportPanel();
+-  const [mode, setMode] = useState<"chat" | "analysis">("chat");
++  // AI+가 켜진 서버면 AI+ 홈이 첫 탭·기본 탭. 사용자가 탭을 고르기 전까지는 서버 설정에 따라 정한다
++  const plus = usePlusConfig();
++  const plusCopy = UI_COPY[plusLang(i18n.resolvedLanguage ?? i18n.language)];
++  const [chosen, setMode] = useState<"plus" | "chat" | "analysis" | null>(null);
++  const mode = chosen === "plus" && !plus.enabled ? "chat" : chosen ?? (plus.enabled ? "plus" : "chat");
+   const { setPageConversation, startTask, turnSignal, notifyTurn } = useAssist();
+   const [status, setStatus] = useState<AiStatus | null>(null);
+   const [statusError, setStatusError] = useState<"off" | "error" | null>(null); // off: AI가 꺼져 있음(서버 404)
+@@ -236,26 +243,33 @@ export default function AiChat() {
+       <PageMeta titleKey="sidebar.items.aiChat" />
+       <header className="ai-page-heading">
+         <div><h1>{tc("sidebar.items.aiChat")}</h1><p>{t("workspace.description")}</p></div>
+-        <details className="ai-help"><summary><InfoIcon aria-hidden />{t("workspace.help")}</summary><div>{tf("ai.banner")}<p>{t("workspace.localHelp")}</p></div></details>
++        <details className="ai-help"><summary><InfoIcon aria-hidden />{t("workspace.help")}</summary><div>{mode === "plus" ? plusCopy.help : <>{tf("ai.banner")}<p>{t("workspace.localHelp")}</p></>}</div></details>
+       </header>
+       <div className="ai-toolbar">
+         <div role="group" aria-label={t("workspace.mode")} className="ai-mode-switch">
+-          <button type="button" aria-pressed={mode === "chat"} onClick={() => setMode("chat")}>{t("workspace.chat")}</button>
++          {plus.enabled && <button type="button" data-testid="ai-tab-plus" aria-pressed={mode === "plus"} onClick={() => setMode("plus")}>{plusCopy.homeTab}</button>}
++          <button type="button" aria-pressed={mode === "chat"} onClick={() => setMode("chat")}>{plus.enabled ? plusCopy.legacy : t("workspace.chat")}</button>
+           <button type="button" aria-pressed={mode === "analysis"} onClick={() => setMode("analysis")}>{t("workspace.analysis")}</button>
+         </div>
+-        {status?.provider && <p className="ai-provider" title={status.model} role="status">{mode === "analysis" ? t("workspace.localAnalysis") : `${status.provider} · ${status.model}`}</p>}
++        {/* 기존 질의응답과 분석은 AI+ 모델 선택과 별개로 표시한다. */}
++        {mode !== "plus" && status?.provider && <p className="ai-provider" title={status.model} role="status">{mode === "analysis" ? t("workspace.localAnalysis") : `${status.provider} · ${status.model}`}</p>}
+       </div>
+-      {unreachable && (
++      {mode !== "plus" && unreachable && (
+         <p role="alert" className="ai-alert flex items-start gap-2.5 rounded-xl bg-warning-50 px-4 py-2 text-[13px] text-warning-800 dark:bg-warning-500/15 dark:text-warning-300">
+           <AlertHexaIcon className="mt-0.5 size-4 shrink-0 [&_path]:fill-current" aria-hidden="true" />
+           {t("unreachable")}
+         </p>
+       )}
+-      {statusError && (
++      {mode !== "plus" && statusError && (
+         <p role="alert" className="ai-alert rounded-xl bg-error-50 px-4 py-2 text-[13px] text-error-600 dark:bg-error-500/10 dark:text-error-400">
+           {t(statusError === "off" ? "off" : "statusError")}
+         </p>
+       )}
++      {plus.enabled && (
++        <div hidden={mode !== "plus"} className="custom-scrollbar min-h-0 flex-1 overflow-y-auto">
++          <PlusHome model={plus.model} />
++        </div>
++      )}
+       <div hidden={mode !== "chat"} className="ai-workspace" onKeyDown={e => { if (e.key === "Escape" && listOpen) { setListOpen(false); toggleRef.current?.focus(); } }}>
+         <ConversationList
+           conversations={conversations}
+diff --git a/src/frontend/src/pages/Work/ItemDetail.tsx b/src/frontend/src/pages/Work/ItemDetail.tsx
+index ec948ad..4dfa1a1 100644
+--- a/src/frontend/src/pages/Work/ItemDetail.tsx
++++ b/src/frontend/src/pages/Work/ItemDetail.tsx
+@@ -11,6 +11,9 @@ import { DocHistory, PlanSummary } from "@/components/work/DocViews";
+ import { formatDateTime, formatSchedule, idParam, isNotFound, TEXTAREA_CLASS, useWorkError, viewFromOf, withFrom } from "@/components/work/format";
+ import ItemActionDialog, { type ItemAction } from "@/components/work/ItemActionDialog";
+ import RequestFields from "@/components/work/RequestFields";
++import ImpactReview from "@/components/review/ImpactReview";
++import { openPlus } from "@/components/plus/plusApi";
++import { usePlusEnabled } from "@/components/plus/usePlusEnabled";
+ import { useOrgData } from "@/hooks/useOrgData";
+ import { CalenderIcon, ChatIcon, DocsIcon, PaperClipIcon, TaskIcon, TimeIcon } from "@/icons";
+ import { clip } from "@/utils";
+@@ -35,6 +38,7 @@ export default function ItemDetail() {
+ }
+ 
+ function ItemDetailPage() {
++  const showPlus = usePlusEnabled();
+   const { t } = useTranslation("work");
+   const { t: tf } = useTranslation("file");
+   const { t: tw } = useTranslation("frameWork");
+@@ -168,6 +172,25 @@ function ItemDetailPage() {
+               {item.request.requesterDepartmentId !== null && ` (${paths.get(item.request.requesterDepartmentId) ?? ""})`}
+             </InfoRow>
+           </SummaryBar>
++          {showPlus && (
++            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-brand-700 dark:text-brand-300">
++              <button type="button" className="rounded-lg bg-brand-50 px-3 py-2 hover:bg-brand-100 dark:bg-brand-500/15"
++                onClick={() => openPlus({ mode: "TODAY" })}>AI+ 이 업무만 요약</button>
++              <button type="button" data-testid="plus-reply-item" className="rounded-lg bg-brand-50 px-3 py-2 hover:bg-brand-100 dark:bg-brand-500/15"
++                onClick={() => openPlus({ mode: "REPLY", text: item.request.content })}>AI+ 요청 내용으로 회신 작성</button>
++            </div>
++          )}
++
++          {/* 영향 검토 (capstone 계약): 기능이 꺼진 서버(404·403)면 그리지 않아 기존 화면 그대로. 버전은 이 처리 건의 실제 version */}
++          <ImpactReview
++            itemId={item.id}
++            version={item.version}
++            canProcess={item.canProcess}
++            requestContent={item.request.content}
++            requestHref={withFrom(`/work/requests/${item.request.id}`, from)}
++            onChanged={load}
++            onManual={item.canProcess && !["DONE", "REJECTED", "TRANSFERRED"].includes(item.status) ? () => setAction("priority") : undefined}
++          />
+ 
+           <Section
+             icon={<DocsIcon />}
+diff --git a/src/frontend/src/pages/Work/RequestForm.tsx b/src/frontend/src/pages/Work/RequestForm.tsx
+index 8cf81f3..0cd1e59 100644
+--- a/src/frontend/src/pages/Work/RequestForm.tsx
++++ b/src/frontend/src/pages/Work/RequestForm.tsx
+@@ -95,6 +95,8 @@ import ScheduleFields, {
+ } from "@/components/work/ScheduleFields";
+ import OrgPicker from "@/components/work/OrgPicker";
+ import StepsEditor from "@/components/work/StepsEditor";
++import { openPlus } from "@/components/plus/plusApi";
++import { usePlusEnabled } from "@/components/plus/usePlusEnabled";
+ import TypePicker from "@/components/work/TypePicker";
+ import AttachmentInput from "@/components/file/AttachmentInput";
+ import {
+@@ -242,6 +244,27 @@ export default function RequestForm({
+   const [title, setTitle] = useState("");
+   const [place, setPlace] = useState("");
+   const [content, setContent] = useState("");
++  const showPlus = usePlusEnabled();
++  const draftButton = showPlus && (
++    <button type="button" data-testid="plus-edit-request"
++      className="mt-2 rounded-lg bg-brand-50 px-3 py-2 text-xs font-bold text-brand-700 hover:bg-brand-100 dark:bg-brand-500/15 dark:text-brand-300"
++      onClick={() => openPlus({ mode: "WRITE", text: content })}>
++      {content.trim() ? "AI+ 요청 내용 다듬기" : "AI+ 요청 초안 작성"}
++    </button>
++  );
++  useEffect(() => {
++    const insert = (event: Event) => {
++      const text = (event as CustomEvent<{ text?: unknown }>).detail?.text;
++      if (typeof text !== "string" || !text.trim()) return;
++      if (text.length > 2000) {
++        window.alert("초안이 2,000자를 초과합니다. 필요한 부분만 복사해 주세요.");
++        return;
++      }
++      if (!content.trim() || window.confirm("작성한 내용을 AI+ 초안으로 바꿀까요?")) setContent(text);
++    };
++    window.addEventListener("omnis-plus-insert", insert);
++    return () => window.removeEventListener("omnis-plus-insert", insert);
++  }, [content]);
+   // 담당자: 체계 전체의 사용 중 인원 1~20명 (G-3)
+   const [assignees, setAssignees] = useState<number[]>([]);
+   const [profile, setProfile] = useState<Profile | null>(null);
+@@ -1440,6 +1463,7 @@ export default function RequestForm({
+                 missing(content) && "border-error-500 dark:border-error-500",
+               )}
+             />
++            {draftButton}
+           </div>
+           {register && originalAssignees}
+         </div>
+@@ -1543,6 +1567,7 @@ export default function RequestForm({
+             <div><AssistLabel assist={assist} field="place" htmlFor="request-place" className={LABEL_CLASS}>{t("intake.place")} <span className="text-error-500">*</span></AssistLabel><input id="request-place" value={place} onChange={(event) => setPlace(clip(event, 100))} {...invalid(place)} className={INPUT_CLASS} /></div>
+             <div><AssistLabel assist={assist} field="detail" htmlFor="request-content" className={LABEL_CLASS}>{t("intake.details")} <span className="text-error-500">*</span></AssistLabel><textarea id="request-content" rows={4} value={content} onChange={(event) => setContent(clip(event, 2000))} {...invalid(content)} className={TEXTAREA_CLASS} /></div>
+           </div>}
++          {intake && draftButton}
+           {intake && <div id="request-schedule-section" className="mt-5 space-y-3">
+             {exactRequired ? <div className="space-y-3 rounded-xl border border-brand-200 p-4 dark:border-brand-800">
+               <h3 className="font-semibold text-gray-900 dark:text-white">{t("guidance.exactTitle")}</h3>

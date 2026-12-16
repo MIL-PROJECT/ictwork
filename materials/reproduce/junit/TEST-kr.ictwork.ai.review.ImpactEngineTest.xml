@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="kr.ictwork.ai.review.ImpactEngineTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-15T10:19:05" hostname="ALEX50027319" time="0.421">
+  <properties/>
+  <testcase name="two requests differ only in the current impact rule and user data stays isolated()" classname="kr.ictwork.ai.review.ImpactEngineTest" time="0.004"/>
+  <testcase name="empty data invalid variants and nonlocal model tags never send()" classname="kr.ictwork.ai.review.ImpactEngineTest" time="0.001"/>
+  <testcase name="no redirects or retries even for transient errors()" classname="kr.ictwork.ai.review.ImpactEngineTest" time="0.007"/>
+  <testcase name="closed local port yields a manual review without fabricated token counts()" classname="kr.ictwork.ai.review.ImpactEngineTest" time="0.005"/>
+  <testcase name="schema and semantic failures are distinguishable()" classname="kr.ictwork.ai.review.ImpactEngineTest" time="0.014"/>
+  <testcase name="invented joined or normalized quotes do not survive and usage remains counted()" classname="kr.ictwork.ai.review.ImpactEngineTest" time="0.007"/>
+  <testcase name="reject malformed duplicate trailing and truncated JSON and absent counts()" classname="kr.ictwork.ai.review.ImpactEngineTest" time="0.013"/>
+  <testcase name="deadline includes a stalled response body()" classname="kr.ictwork.ai.review.ImpactEngineTest" time="0.31"/>
+  <testcase name="urgent evidence may come from clarification and review may quote title()" classname="kr.ictwork.ai.review.ImpactEngineTest" time="0.006"/>
+  <testcase name="C changes only the decision rule and keeps constrained quotes and two questions()" classname="kr.ictwork.ai.review.ImpactEngineTest" time="0.002"/>
+  <testcase name="C is sent and recorded only when explicitly selected()" classname="kr.ictwork.ai.review.ImpactEngineTest" time="0.004"/>
+  <testcase name="default A uses replay body and preserves evidence and measured usage()" classname="kr.ictwork.ai.review.ImpactEngineTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

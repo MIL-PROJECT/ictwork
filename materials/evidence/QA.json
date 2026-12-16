@@ -1,0 +1,37 @@
+{
+ "earlier": [
+  [
+   "H",
+   "A",
+   22,
+   0
+  ],
+  [
+   "H",
+   "B",
+   19,
+   5
+  ],
+  [
+   "J",
+   "A",
+   23,
+   0
+  ],
+  [
+   "J",
+   "C",
+   24,
+   4
+  ]
+ ],
+ "installFiles": 938,
+ "adminAndPersonnelRoleHashesEqual": true,
+ "tableCountsEqual": 17,
+ "macRepo": "https://github.com/alex50027319/omnis-studio-mac",
+ "commit": "1846ec507385c1546934ac9a033f07065683e904",
+ "runtime": "Windows",
+ "nativeMacTested": false,
+ "classGuideSHA256": "69175fad40f6a7f3620b5e78955763a98c424dfd8352e8633137fdf255aa76d5",
+ "junitCases": 63
+}

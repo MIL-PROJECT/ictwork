@@ -7,3 +7,8 @@ src/backend/gradlew text eol=lf
 web/*.sh text eol=lf
 mac/*.command text eol=lf
 mac/*.sh text eol=lf
+
+# Preserve evidence and packaging checksums across platforms.
+materials/** -text -whitespace
+mac/bundled/*.war binary
+windows/** -text

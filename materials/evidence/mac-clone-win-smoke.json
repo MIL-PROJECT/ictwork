@@ -1,0 +1,64 @@
+{
+ "checkedAt": "2026-12-15T10:23:58Z",
+ "ok": true,
+ "checks": [
+  {
+   "test": "database",
+   "status": "PASS",
+   "ms": 24
+  },
+  {
+   "test": "ui",
+   "status": "PASS",
+   "ms": 148
+  },
+  {
+   "test": "models",
+   "status": "PASS",
+   "ms": 121
+  },
+  {
+   "test": "embed",
+   "status": "PASS",
+   "ms": 13176
+  },
+  {
+   "test": "index",
+   "status": "PASS",
+   "ms": 10181
+  },
+  {
+   "test": "demo",
+   "status": "PASS",
+   "ms": 47
+  },
+  {
+   "test": "login",
+   "status": "PASS",
+   "ms": 671
+  },
+  {
+   "test": "agent",
+   "status": "PASS",
+   "ms": 7090
+  },
+  {
+   "test": "citation",
+   "status": "PASS",
+   "ms": 1
+  },
+  {
+   "test": "generation",
+   "status": "PASS",
+   "ms": 0
+  },
+  {
+   "test": "logout",
+   "status": "PASS",
+   "ms": 30
+  }
+ ],
+ "host": "Windows isolated lab",
+ "actualMac": false,
+ "sha256": "e444201e451dddb55476f02704ebb1213c106e8c3207099b35a2127823d05e6c"
+}

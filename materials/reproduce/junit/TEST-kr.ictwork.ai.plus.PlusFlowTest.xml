@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="kr.ictwork.ai.plus.PlusFlowTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-15T10:19:04" hostname="ALEX50027319" time="0.136">
+  <properties/>
+  <testcase name="followUpIsScopedAndCannotInject()" classname="kr.ictwork.ai.plus.PlusFlowTest" time="0.005"/>
+  <testcase name="limitCountsAttemptsAcrossVendorsAndCannotBeResetByReplacingKeys()" classname="kr.ictwork.ai.plus.PlusFlowTest" time="0.003"/>
+  <testcase name="invalidAndChangedTestsDoNotSend()" classname="kr.ictwork.ai.plus.PlusFlowTest" time="0.015"/>
+  <testcase name="threeVendorsUseEquivalentScopedFlowWithNoLiveHttp()" classname="kr.ictwork.ai.plus.PlusFlowTest" time="0.032"/>
+  <testcase name="malformedProbeAndListResponsesNeverSucceed()" classname="kr.ictwork.ai.plus.PlusFlowTest" time="0.013"/>
+  <testcase name="scopedListAndEchoRequireDifferentApprovalsOnEveryProvider()" classname="kr.ictwork.ai.plus.PlusFlowTest" time="0.021"/>
+  <testcase name="officePreviewBindsDataAndCitations()" classname="kr.ictwork.ai.plus.PlusFlowTest" time="0.032"/>
+  <testcase name="missingConsentChangedContentRotatedKeyAndCrossSessionAreBlocked()" classname="kr.ictwork.ai.plus.PlusFlowTest" time="0.008"/>
+  <system-out><![CDATA[2026-12-15 19:19:05.030  INFO 35904 --- [    Test worker] kr.ictwork.ai.plus.PlusController        : AI+ run=f75f1d7e-45d3-4593-a3a9-068134e76bbc mode=WRITE provider=OPENAI cache=false sources=0 ms=3
+2026-12-15 19:19:05.036  INFO 35904 --- [    Test worker] kr.ictwork.ai.plus.PlusController        : AI+ run=dc5a6c9b-60df-4a5a-adad-cd0c1bc5e792 mode=WRITE provider=ANTHROPIC cache=false sources=0 ms=1
+2026-12-15 19:19:05.039  INFO 35904 --- [    Test worker] kr.ictwork.ai.plus.PlusController        : AI+ run=d562f160-1f71-495a-987f-1e838e691d15 mode=WRITE provider=GEMINI cache=false sources=0 ms=1
+2026-12-15 19:19:05.089  INFO 35904 --- [    Test worker] kr.ictwork.ai.plus.PlusController        : AI+ agent=3be32489-724a-4fac-aa4d-a2fc067f25c3 mode=DOCUMENT provider=OPENAI sources=1 ms=1
+2026-12-15 19:19:05.099  INFO 35904 --- [    Test worker] kr.ictwork.ai.plus.PlusController        : AI+ agent=b3ab2dab-3652-45dc-bada-b42cb3eaf298 mode=DOCUMENT provider=ANTHROPIC sources=1 ms=1
+2026-12-15 19:19:05.106  INFO 35904 --- [    Test worker] kr.ictwork.ai.plus.PlusController        : AI+ agent=2cc54e48-35ea-4660-997e-4e0355d19096 mode=DOCUMENT provider=GEMINI sources=1 ms=1
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

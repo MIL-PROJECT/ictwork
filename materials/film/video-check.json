@@ -1,0 +1,14 @@
+{
+  "sha256": "dd3c33bfe690889d8e17364d9dafdff0a723f5d2e97e29cf28fddf8d70c41416",
+  "size": 9562436,
+  "cues": 60,
+  "decoded": true,
+  "log": [
+    "Duration: 00:05:00.00, start: 0.000000, bitrate: 254 kb/s",
+    "Stream #0:0[0x1](eng): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 1440x972 [SAR 1:1 DAR 40:27], 170 kb/s, 24 fps, 24 tbr, 12288 tbn (default)",
+    "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, mono, fltp, 78 kb/s (default)",
+    "[Parsed_volumedetect_0 @ 0000021d69857ec0] mean_volume: -20.2 dB",
+    "[Parsed_volumedetect_0 @ 0000021d69857ec0] max_volume: -2.5 dB",
+    "frame= 7200 fps=2178 q=-0.0 Lsize=N/A time=00:05:00.00 bitrate=N/A speed=90.7x elapsed=0:00:03.30"
+  ]
+}

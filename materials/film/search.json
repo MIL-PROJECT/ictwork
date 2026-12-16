@@ -1,0 +1,18 @@
+{
+  "scenes": {
+    "8": 1.65,
+    "9": 12.264
+  },
+  "end": 20.459,
+  "calls": [
+    {
+      "mode": "SEARCH",
+      "model": "qwen2.5:3b",
+      "provider": "OLLAMA",
+      "ms": 815,
+      "sources": 3,
+      "warning": null
+    }
+  ],
+  "omissions": []
+}

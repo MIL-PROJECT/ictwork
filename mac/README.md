@@ -1,12 +1,12 @@
 # OMNIS AI+ Studio를 Mac에서 시작하기
 
-소스 빌드용 별도 프로필을 사용합니다. JDK 17, Node.js 22.18 이상, pnpm, Python 3.9 이상이 PATH에 있는 터미널에서 시작하세요. 처음 실행할 때 로컬에서 WAR를 빌드합니다. 실제 Mac의 설치와 기동은 아직 검증하지 않았습니다.
+공개 브랜치를 복제한 후 Finder에서 **mac/Start.command**를 열거나 아래 터미널 명령을 실행하세요. 배포용 WAR가 포함되어 처음부터 소스를 빌드할 필요가 없습니다. Windows에서 공통 WAR를 검증했습니다. 실제 Mac에서의 설치와 실행은 아직 확인하지 않았습니다.
 
 ## 처음 한 번
 
-1. 아래 명령으로 Studio 브랜치를 복제하세요. 자바와 pnpm은 터미널과 실행기에서 모두 접근할 수 있도록 준비하세요. 실행기 PATH에는 Homebrew와 시스템의 표준 실행 경로가 포함됩니다.
+1. 아래 명령으로 Studio 브랜치를 복제하세요. 이전에 이 브랜치를 사용했다면 변경한 파일을 보존하고 Update.command를 실행하세요.
 2. Apple Silicon Mac에서는 기본 경로의 Homebrew를 사용합니다. Homebrew가 없으면 공식 설치 프로그램 실행 여부를 묻습니다. Mac의 관리자 암호나 GitHub 인증은 본인이 직접 입력하세요. Python 3.9 이상이 필요합니다. Git과 Python 준비 메시지가 나오면 `xcode-select --install`로 Apple Command Line Tools를 설치하고 다시 시작하세요.
-3. 로컬 빌드 결과는 mac/omnis.war와 mac/release.json에 저장합니다. 실행기가 SHA-256을 확인하고 MySQL 8.4, Ollama 등 누락된 실행 도구의 설치를 안내합니다. 로컬 해시는 빌드한 뒤 변경을 확인하는 데 사용합니다.
+3. 실행기는 mac/bundled 폴더의 WAR와 release.json에 기록된 SHA-256을 대조합니다. 기존 설치를 확인하고 JDK 17, MySQL 8.4, Ollama 중 필요한 도구를 준비합니다. 소스 빌드판에서 사용하던 프로필은 유지됩니다.
 4. 전용 폴더에 [Qwen 2.5 3B](https://ollama.com/library/qwen2.5:3b) 약 1.9GB와 [BGE-M3](https://ollama.com/library/bge-m3) 약 1.2GB를 처음 한 번 내려받습니다. 두 모델은 합계 약 3.1GB입니다. 의존성, DB, 업데이트 전 백업을 위한 여유 공간도 필요합니다. 최초 준비 중에는 터미널을 열어 두세요.
 5. 로컬 로그인 화면이 열리고 실행기가 끝나면 터미널을 닫아도 됩니다. 브라우저를 닫아도 서비스는 계속 실행됩니다. **Stop.command**로 종료하세요.
 
@@ -31,7 +31,7 @@ open -t "$HOME/Library/Application Support/OMNIS Studio Source/login.txt"
 | Check.command | `bash mac/omnis.sh check` | 실행 중인 앱의 화면 파일, 시연 로그인, 인용, 모델과 DB 색인을 점검합니다. |
 | Stop.command | `bash mac/omnis.sh stop` | 이 프로필이 기록한 프로세스의 소유자, 시작 시각과 명령을 확인한 뒤 정상 종료합니다. |
 | Logs.command | `bash mac/omnis.sh logs` | 서비스별 마지막 20줄을 표시합니다. 로그는 공유 전 개인 정보를 직접 확인하세요. |
-| Update.command | `bash mac/omnis.sh update` | 변경 없는 Studio 브랜치를 fast-forward로 업데이트한 후 다시 빌드하고 실행합니다. |
+| Update.command | `bash mac/omnis.sh update` | Studio 브랜치를 fast-forward로 업데이트하고 새 배포판을 실행합니다. |
 
 업데이트 전에 입력 중인 내용을 저장하세요. 실행기는 새 WAR 검증을 마치면 기존 서비스를 종료하고 DB, 첨부 자료와 설정을 포함하는 `profile` 폴더를 `backups`에 복사합니다. 그 뒤 새 WAR로 시작합니다. 기존 모델과 이전 WAR는 남습니다. 일반 시작은 Git 업데이트를 강제하지 않습니다. 다른 컴퓨터에서 저장소를 복제해도 개인 DB, 업로드나 API 키가 복제되지는 않습니다.
 
@@ -78,3 +78,12 @@ bash mac/omnis.sh start
 - 중단 후에는 Logs.command에서 원인을 확인하고 Start.command를 다시 실행하세요. 프로세스 정보가 달라진 경우 다른 서비스를 임의로 종료하지 않습니다. Mac을 재시동한 뒤 다시 확인하세요. 데이터 폴더나 인증 파일을 지우지 마세요.
 - 복구가 필요하면 Stop.command와 Status.command로 중지 상태를 확인하세요. 현재 profile 폴더를 보관하고 backups의 .complete가 있는 사본으로 복원하세요. 이전 설치에 사용한 WAR와 release.json도 함께 보관해야 합니다.
 - 자동 검증에서 `OMNIS_NO_BROWSER=1`은 화면 열기만 생략합니다. `OMNIS_WAR_PATH`로 이미 받은 WAR 경로를 지정하면 포함된 파일보다 우선하며 동일한 SHA-256 검증을 거칩니다.
+
+## 선택 사항인 소스 빌드
+
+JDK 17, Node.js 22.18, pnpm과 Python 3.9 이상을 준비합니다. 배포용 파일과 로컬 빌드는 각기 다른 경로에 저장합니다. 기존 로컬 빌드를 실행하려면 아래의 두 번째 명령만 실행하세요.
+
+~~~bash
+python3 mac/build_studio.py
+OMNIS_USE_LOCAL_BUILD=1 bash mac/omnis.sh start
+~~~

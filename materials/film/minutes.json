@@ -1,0 +1,17 @@
+{
+  "scenes": {
+    "10": 1.516
+  },
+  "end": 13.311,
+  "calls": [
+    {
+      "mode": "MINUTES",
+      "model": "qwen2.5:3b",
+      "provider": "OLLAMA",
+      "ms": 620,
+      "sources": 0,
+      "warning": "혼합 방식 · AI 분류와 일정·결정·미정 표현 규칙을 적용했습니다. 원문과 함께 확인하세요."
+    }
+  ],
+  "omissions": []
+}

@@ -1,0 +1,35 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.6/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :processResources UP-TO-DATE
+> Task :processTestResources UP-TO-DATE
+> Task :compileKotlin
+w: file:///C:/Users/admin/orca/workspaces/military_project_final/OMNIS/src/backend/src/main/kotlin/kr/ictwork/ai/assist/AssistService.kt:281:44 Condition is always 'true'.
+w: file:///C:/Users/admin/orca/workspaces/military_project_final/OMNIS/src/backend/src/main/kotlin/kr/ictwork/common/security/SecurityConfig.kt:23:8 'class SecurityContextPersistenceFilter : GenericFilterBean' is deprecated. Deprecated in Java.
+w: file:///C:/Users/admin/orca/workspaces/military_project_final/OMNIS/src/backend/src/main/kotlin/kr/ictwork/common/security/SecurityConfig.kt:67:80 'class SecurityContextPersistenceFilter : GenericFilterBean' is deprecated. Deprecated in Java.
+
+> Task :compileJava NO-SOURCE
+> Task :classes UP-TO-DATE
+> Task :bootWarMainClassName
+> Task :bootWar
+> Task :jar
+> Task :compileTestKotlin
+w: file:///C:/Users/admin/orca/workspaces/military_project_final/OMNIS/src/backend/src/test/kotlin/kr/ictwork/diagram/DiagramAttributeTest.kt:167:9 Name contains character(s) that can cause problems on Windows: "
+w: file:///C:/Users/admin/orca/workspaces/military_project_final/OMNIS/src/backend/src/test/kotlin/kr/ictwork/equipment/EquipmentAttributeTest.kt:256:9 Name contains character(s) that can cause problems on Windows: "
+w: file:///C:/Users/admin/orca/workspaces/military_project_final/OMNIS/src/backend/src/test/kotlin/kr/ictwork/equipment/EquipmentAttributeTest.kt:360:9 Name contains character(s) that can cause problems on Windows: "
+
+> Task :compileTestJava NO-SOURCE
+> Task :testClasses UP-TO-DATE
+2026-12-15 19:19:06.497  INFO 35904 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-15 19:19:06.499  INFO 35904 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-15 19:19:06.503  INFO 35904 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+> Task :test
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.6/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 51s
+8 actionable tasks: 6 executed, 2 up-to-date

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="kr.ictwork.ai.plus.PlusWriterTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-15T10:19:05" hostname="ALEX50027319" time="0.806">
+  <properties/>
+  <testcase name="writingModesUseOnlySanitizedSourceAndDistinctFormats()" classname="kr.ictwork.ai.plus.PlusWriterTest" time="0.216"/>
+  <testcase name="explicitDecisionAndPendingStatusSurviveConflictingModelLabels()" classname="kr.ictwork.ai.plus.PlusWriterTest" time="0.008"/>
+  <testcase name="malformedUngroundedAndIncompleteAnswersCannotReplaceRuleDraft()" classname="kr.ictwork.ai.plus.PlusWriterTest" time="0.02"/>
+  <testcase name="allLookupModesChooseAnExistingRowAndRenderDifferentHeadings()" classname="kr.ictwork.ai.plus.PlusWriterTest" time="0.014"/>
+  <testcase name="preserveOverlapAndDeadlinesAndAvoidPromotionOfUnresolvedItems()" classname="kr.ictwork.ai.plus.PlusWriterTest" time="0.008"/>
+  <testcase name="noRedirectsOrRetriesAndDeadlineIncludesBody()" classname="kr.ictwork.ai.plus.PlusWriterTest" time="0.523"/>
+  <testcase name="neverCallsModelForAbsentEvidenceOrInvalidConfig()" classname="kr.ictwork.ai.plus.PlusWriterTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,8 @@
+Archive entries checked 938
+Saved evidence.
+test.cs(22,17): warning CS0649: 'Setup.form' 필드에는 할당되지 않으므로 항상 null 기본값을 사용합니다.
+test.cs(23,24): warning CS0649: 'Setup.progress' 필드에는 할당되지 않으므로 항상 null 기본값을 사용합니다.
+test.cs(24,18): warning CS0649: 'Setup.label' 필드에는 할당되지 않으므로 항상 null 기본값을 사용합니다.
+File lock rollback passed
+Upgrade completed
+Dry run succeeded
