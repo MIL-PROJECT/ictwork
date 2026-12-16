@@ -3,6 +3,7 @@
 import { BrandEmblem } from "@/components/brand/BrandEmblem";
 
 import AssistButton from "@/components/assist/AssistButton";
+import PlusLauncher from "@/components/plus/PlusLauncher";
 import { ThemeToggleButton } from "@/components/common/ThemeToggleButton";
 import NotificationDropdown from "@/components/header/NotificationDropdown";
 import UserDropdown from "@/components/header/UserDropdown";
@@ -121,6 +122,8 @@ const AppHeader: React.FC = () => {
         >
           <div className="flex items-center gap-2 2xsm:gap-2.5">
             <HeaderPills />
+            {/* AI+ (plus/CONTRACT.md): 일반 화면 어디서든. 화면에 맞는 모드를 추천하고 처리 건 상세에서는 그 건만 브리핑 */}
+            <PlusLauncher />
             {/* AI 업무지원 (REQ-C01): 모든 화면. 어느 메뉴에서든 패널을 열어 질문한다 */}
             <AssistButton />
             {/* <!-- Dark Mode Toggler --> */}

@@ -21,3 +21,17 @@ src/backend/build/
 src/backend/.kotlin/
 .gradle/
 *.war
+
+# Local-only Studio artifacts and personal settings
+__pycache__/
+*.pyc
+.claude/
+*.private
+*.db
+*.sqlite*
+credentials.json
+login.txt
+src/frontend/public/excalidraw-assets/
+windows/downloads/
+mac/omnis.war
+mac/release.json

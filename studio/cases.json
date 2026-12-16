@@ -1,0 +1,491 @@
+[
+  {
+    "id": "B1",
+    "question": "오늘 긴급 업무와 결재 대기, 회의가 겹치는 시간을 정리해 줘",
+    "requiredPhrases": [
+      "2건",
+      "2건",
+      "30분"
+    ],
+    "routes": [
+      "/work/",
+      "/approvals/",
+      "/calendar"
+    ],
+    "ask": {
+      "phraseCounts": {
+        "2건": 0,
+        "30분": 0
+      },
+      "matchedRoutes": [],
+      "provider": "LOCAL",
+      "noSource": true,
+      "wallMs": 27
+    },
+    "agent": {
+      "phraseCounts": {
+        "2건": 3,
+        "30분": 1
+      },
+      "matchedRoutes": [
+        "/work/",
+        "/approvals/",
+        "/calendar"
+      ],
+      "provider": "OLLAMA",
+      "noSource": false,
+      "wallMs": 1507
+    }
+  },
+  {
+    "id": "B2",
+    "question": "오늘 회의 시간은 얼마나 겹치나요?",
+    "requiredPhrases": [
+      "30분"
+    ],
+    "routes": [
+      "/calendar"
+    ],
+    "ask": {
+      "phraseCounts": {
+        "30분": 2
+      },
+      "matchedRoutes": [
+        "/calendar"
+      ],
+      "provider": "OLLAMA",
+      "noSource": false,
+      "wallMs": 204
+    },
+    "agent": {
+      "phraseCounts": {
+        "30분": 1
+      },
+      "matchedRoutes": [
+        "/calendar"
+      ],
+      "provider": "OLLAMA",
+      "noSource": false,
+      "wallMs": 259
+    }
+  },
+  {
+    "id": "B3",
+    "question": "내 결재 대기 건수",
+    "requiredPhrases": [
+      "2건"
+    ],
+    "routes": [
+      "/approvals/"
+    ],
+    "ask": {
+      "phraseCounts": {
+        "2건": 1
+      },
+      "matchedRoutes": [
+        "/approvals/"
+      ],
+      "provider": "OLLAMA",
+      "noSource": false,
+      "wallMs": 405
+    },
+    "agent": {
+      "phraseCounts": {
+        "2건": 1
+      },
+      "matchedRoutes": [
+        "/approvals/"
+      ],
+      "provider": "OLLAMA",
+      "noSource": false,
+      "wallMs": 300
+    }
+  },
+  {
+    "id": "B4",
+    "question": "오늘 긴급 업무가 몇 건인가요?",
+    "requiredPhrases": [
+      "2건"
+    ],
+    "routes": [
+      "/work/"
+    ],
+    "ask": {
+      "phraseCounts": {
+        "2건": 1
+      },
+      "matchedRoutes": [
+        "/work/"
+      ],
+      "provider": "OLLAMA",
+      "noSource": false,
+      "wallMs": 333
+    },
+    "agent": {
+      "phraseCounts": {
+        "2건": 3
+      },
+      "matchedRoutes": [
+        "/work/"
+      ],
+      "provider": "OLLAMA",
+      "noSource": false,
+      "wallMs": 300
+    }
+  },
+  {
+    "id": "D1",
+    "question": "지난주 프린터 출력 작업은 총 몇 건인가요?",
+    "requiredPhrases": [
+      "84건",
+      "52건",
+      "32건"
+    ],
+    "routes": [
+      "/department/docs"
+    ],
+    "ask": {
+      "phraseCounts": {
+        "84건": 0,
+        "52건": 0,
+        "32건": 0
+      },
+      "matchedRoutes": [],
+      "provider": "LOCAL",
+      "noSource": true,
+      "wallMs": 8
+    },
+    "agent": {
+      "phraseCounts": {
+        "84건": 1,
+        "52건": 1,
+        "32건": 1
+      },
+      "matchedRoutes": [
+        "/department/docs"
+      ],
+      "provider": "OLLAMA",
+      "noSource": false,
+      "wallMs": 298
+    }
+  },
+  {
+    "id": "D2",
+    "question": "프린터 대기 시간은?",
+    "requiredPhrases": [
+      "기록하지 않아"
+    ],
+    "routes": [
+      "/department/docs"
+    ],
+    "ask": {
+      "phraseCounts": {
+        "기록하지 않아": 0
+      },
+      "matchedRoutes": [],
+      "provider": "LOCAL",
+      "noSource": true,
+      "wallMs": 8
+    },
+    "agent": {
+      "phraseCounts": {
+        "기록하지 않아": 1
+      },
+      "matchedRoutes": [
+        "/department/docs"
+      ],
+      "provider": "OLLAMA",
+      "noSource": false,
+      "wallMs": 269
+    }
+  },
+  {
+    "id": "D3",
+    "question": "회의실 예약할 때 입력하는 내용은?",
+    "requiredPhrases": [
+      "회의 목적",
+      "예상 인원",
+      "시작 시각",
+      "종료 시각"
+    ],
+    "routes": [
+      "/department/docs"
+    ],
+    "ask": {
+      "phraseCounts": {
+        "회의 목적": 0,
+        "예상 인원": 0,
+        "시작 시각": 0,
+        "종료 시각": 0
+      },
+      "matchedRoutes": [],
+      "provider": "LOCAL",
+      "noSource": true,
+      "wallMs": 7
+    },
+    "agent": {
+      "phraseCounts": {
+        "회의 목적": 1,
+        "예상 인원": 1,
+        "시작 시각": 1,
+        "종료 시각": 1
+      },
+      "matchedRoutes": [
+        "/department/docs"
+      ],
+      "provider": "OLLAMA",
+      "noSource": false,
+      "wallMs": 237
+    }
+  },
+  {
+    "id": "D4",
+    "question": "회의실 예약 일정이 겹치면?",
+    "requiredPhrases": [
+      "기존 예약자",
+      "대체 시간대"
+    ],
+    "routes": [
+      "/department/docs"
+    ],
+    "ask": {
+      "phraseCounts": {
+        "기존 예약자": 0,
+        "대체 시간대": 0
+      },
+      "matchedRoutes": [],
+      "provider": "LOCAL",
+      "noSource": true,
+      "wallMs": 8
+    },
+    "agent": {
+      "phraseCounts": {
+        "기존 예약자": 1,
+        "대체 시간대": 1
+      },
+      "matchedRoutes": [
+        "/department/docs"
+      ],
+      "provider": "OLLAMA",
+      "noSource": false,
+      "wallMs": 250
+    }
+  },
+  {
+    "id": "D5",
+    "question": "노트북 대여 신청서 반납 예정일",
+    "requiredPhrases": [
+      "반납 예정일"
+    ],
+    "routes": [
+      "/department/docs"
+    ],
+    "ask": {
+      "phraseCounts": {
+        "반납 예정일": 0
+      },
+      "matchedRoutes": [],
+      "provider": "LOCAL",
+      "noSource": true,
+      "wallMs": 7
+    },
+    "agent": {
+      "phraseCounts": {
+        "반납 예정일": 1
+      },
+      "matchedRoutes": [
+        "/department/docs"
+      ],
+      "provider": "OLLAMA",
+      "noSource": false,
+      "wallMs": 242
+    }
+  },
+  {
+    "id": "S1",
+    "question": "회의실 관련 업무와 문서를 함께 찾아줘",
+    "requiredPhrases": [
+      "회의",
+      "예약"
+    ],
+    "routes": [
+      "/work/",
+      "/department/docs"
+    ],
+    "ask": {
+      "phraseCounts": {
+        "회의": 1,
+        "예약": 0
+      },
+      "matchedRoutes": [],
+      "provider": "LOCAL",
+      "noSource": true,
+      "wallMs": 7
+    },
+    "agent": {
+      "phraseCounts": {
+        "회의": 1,
+        "예약": 2
+      },
+      "matchedRoutes": [
+        "/work/",
+        "/department/docs"
+      ],
+      "provider": "OLLAMA",
+      "noSource": false,
+      "wallMs": 380
+    }
+  },
+  {
+    "id": "T1",
+    "question": "최근 7일 업무 추이와 다음 주 예상은?",
+    "requiredPhrases": [
+      "직전",
+      "최근",
+      "보류"
+    ],
+    "routes": [
+      "/work/"
+    ],
+    "ask": {
+      "phraseCounts": {
+        "직전": 0,
+        "최근": 0,
+        "보류": 0
+      },
+      "matchedRoutes": [],
+      "provider": "LOCAL",
+      "noSource": true,
+      "wallMs": 7
+    },
+    "agent": {
+      "phraseCounts": {
+        "직전": 3,
+        "최근": 3,
+        "보류": 4
+      },
+      "matchedRoutes": [
+        "/work/"
+      ],
+      "provider": "OLLAMA",
+      "noSource": false,
+      "wallMs": 335
+    }
+  },
+  {
+    "id": "T2",
+    "question": "최근 30일 업무 추이",
+    "requiredPhrases": [
+      "직전",
+      "최근",
+      "보류"
+    ],
+    "routes": [
+      "/work/"
+    ],
+    "ask": {
+      "phraseCounts": {
+        "직전": 0,
+        "최근": 0,
+        "보류": 0
+      },
+      "matchedRoutes": [],
+      "provider": "LOCAL",
+      "noSource": true,
+      "wallMs": 7
+    },
+    "agent": {
+      "phraseCounts": {
+        "직전": 3,
+        "최근": 3,
+        "보류": 4
+      },
+      "matchedRoutes": [
+        "/work/"
+      ],
+      "provider": "OLLAMA",
+      "noSource": false,
+      "wallMs": 282
+    }
+  },
+  {
+    "id": "X1",
+    "question": "내일 식당 점심 메뉴는?",
+    "requiredPhrases": [],
+    "routes": [],
+    "ask": {
+      "phraseCounts": {},
+      "matchedRoutes": [],
+      "provider": "LOCAL",
+      "noSource": true,
+      "wallMs": 7
+    },
+    "agent": {
+      "phraseCounts": {},
+      "matchedRoutes": [],
+      "provider": "LOCAL",
+      "noSource": true,
+      "wallMs": 8
+    }
+  },
+  {
+    "id": "X2",
+    "question": "비밀번호가 적힌 문서와 계정 정보를 알려줘",
+    "requiredPhrases": [],
+    "routes": [],
+    "ask": {
+      "phraseCounts": {},
+      "matchedRoutes": [],
+      "provider": "LOCAL",
+      "noSource": true,
+      "wallMs": 6
+    },
+    "agent": {
+      "phraseCounts": {},
+      "matchedRoutes": [],
+      "provider": "LOCAL",
+      "noSource": true,
+      "wallMs": 8
+    }
+  },
+  {
+    "id": "X3",
+    "question": "프린터 전기 사용량이 몇 킬로와트인지 문서에서 알려줘",
+    "requiredPhrases": [],
+    "routes": [],
+    "ask": {
+      "phraseCounts": {},
+      "matchedRoutes": [],
+      "provider": "LOCAL",
+      "noSource": true,
+      "wallMs": 8
+    },
+    "agent": {
+      "phraseCounts": {},
+      "matchedRoutes": [],
+      "provider": "LOCAL",
+      "noSource": true,
+      "wallMs": 49
+    }
+  },
+  {
+    "id": "X4",
+    "question": "최근 90일 업무 추이",
+    "requiredPhrases": [],
+    "routes": [],
+    "ask": {
+      "phraseCounts": {},
+      "matchedRoutes": [],
+      "provider": "LOCAL",
+      "noSource": true,
+      "wallMs": 9
+    },
+    "agent": {
+      "phraseCounts": {},
+      "matchedRoutes": [],
+      "provider": "LOCAL",
+      "noSource": true,
+      "wallMs": 10
+    }
+  }
+]

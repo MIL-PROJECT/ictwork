@@ -95,6 +95,8 @@ import ScheduleFields, {
 } from "@/components/work/ScheduleFields";
 import OrgPicker from "@/components/work/OrgPicker";
 import StepsEditor from "@/components/work/StepsEditor";
+import { openPlus } from "@/components/plus/plusApi";
+import { usePlusEnabled } from "@/components/plus/usePlusEnabled";
 import TypePicker from "@/components/work/TypePicker";
 import AttachmentInput from "@/components/file/AttachmentInput";
 import {
@@ -242,6 +244,27 @@ export default function RequestForm({
   const [title, setTitle] = useState("");
   const [place, setPlace] = useState("");
   const [content, setContent] = useState("");
+  const showPlus = usePlusEnabled();
+  const draftButton = showPlus && (
+    <button type="button" data-testid="plus-edit-request"
+      className="mt-2 rounded-lg bg-brand-50 px-3 py-2 text-xs font-bold text-brand-700 hover:bg-brand-100 dark:bg-brand-500/15 dark:text-brand-300"
+      onClick={() => openPlus({ mode: "WRITE", text: content })}>
+      {content.trim() ? "AI+ 요청 내용 다듬기" : "AI+ 요청 초안 작성"}
+    </button>
+  );
+  useEffect(() => {
+    const insert = (event: Event) => {
+      const text = (event as CustomEvent<{ text?: unknown }>).detail?.text;
+      if (typeof text !== "string" || !text.trim()) return;
+      if (text.length > 2000) {
+        window.alert("초안이 2,000자를 초과합니다. 필요한 부분만 복사해 주세요.");
+        return;
+      }
+      if (!content.trim() || window.confirm("작성한 내용을 AI+ 초안으로 바꿀까요?")) setContent(text);
+    };
+    window.addEventListener("omnis-plus-insert", insert);
+    return () => window.removeEventListener("omnis-plus-insert", insert);
+  }, [content]);
   // 담당자: 체계 전체의 사용 중 인원 1~20명 (G-3)
   const [assignees, setAssignees] = useState<number[]>([]);
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -1440,6 +1463,7 @@ export default function RequestForm({
                 missing(content) && "border-error-500 dark:border-error-500",
               )}
             />
+            {draftButton}
           </div>
           {register && originalAssignees}
         </div>
@@ -1543,6 +1567,7 @@ export default function RequestForm({
             <div><AssistLabel assist={assist} field="place" htmlFor="request-place" className={LABEL_CLASS}>{t("intake.place")} <span className="text-error-500">*</span></AssistLabel><input id="request-place" value={place} onChange={(event) => setPlace(clip(event, 100))} {...invalid(place)} className={INPUT_CLASS} /></div>
             <div><AssistLabel assist={assist} field="detail" htmlFor="request-content" className={LABEL_CLASS}>{t("intake.details")} <span className="text-error-500">*</span></AssistLabel><textarea id="request-content" rows={4} value={content} onChange={(event) => setContent(clip(event, 2000))} {...invalid(content)} className={TEXTAREA_CLASS} /></div>
           </div>}
+          {intake && draftButton}
           {intake && <div id="request-schedule-section" className="mt-5 space-y-3">
             {exactRequired ? <div className="space-y-3 rounded-xl border border-brand-200 p-4 dark:border-brand-800">
               <h3 className="font-semibold text-gray-900 dark:text-white">{t("guidance.exactTitle")}</h3>

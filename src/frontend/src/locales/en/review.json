@@ -1,0 +1,174 @@
+{
+  "title": "Impact review",
+  "subtitle": "Read the service impact from the original request, then a person sets the priority",
+  "loading": "Loading impact review",
+  "loadFailed": "Impact review could not be loaded. Other actions on this page still work.",
+  "retry": "Try again",
+  "closedBadge": "Closed",
+  "fallbackBadge": "Fallback result",
+  "staleBadge": "Earlier result",
+  "columns": {
+    "source": "Original",
+    "impact": "Current impact",
+    "decision": "Decision"
+  },
+  "openSource": "Open original",
+  "closeSource": "Collapse original",
+  "requestPage": "Go to request details",
+  "decided": "A decision on this analysis result has been recorded.",
+  "sourceBefore": "After analysis, the passage the judgement relies on is quoted here.",
+  "quoteLabel": "Original passage cited as the basis",
+  "noQuote": "No passage from the original could be cited. Open the original to check it yourself.",
+  "submittedInput": "Follow-up answers sent with this analysis",
+  "safe": {
+    "review": "Check whether current work can continue.",
+    "q1": "Is the problem still happening? Which people or equipment are affected?",
+    "q2": "Can work continue another way (a workaround)?",
+    "URGENT": "Urgent handling was suggested based on the cited passage \"{quote}\".",
+    "NORMAL": "Normal handling was suggested based on the cited passage \"{quote}\".",
+    "URGENTNoQuote": "Urgent handling was suggested, but no passage from the original was cited.",
+    "NORMALNoQuote": "Normal handling was suggested, but no passage from the original was cited.",
+    "limit": "The suggestion relies only on what the original says. Impact not stated there is unconfirmed; the handler decides.",
+    "local": "This result was produced by rules, not the local model."
+  },
+  "model": {
+    "toggle": "Model's original explanation · needs fact-check",
+    "help": "The model's text, shown as written. It may assert facts not in the original; check before relying on it.",
+    "questions": "Questions from the model",
+    "historyLabel": "Model opinion · needs fact-check"
+  },
+  "impactEmpty": "No analysis yet. Describe the service impact below and select Analyze impact.",
+  "impactRunning": "Reading the request and your answers.",
+  "questionsTitle": "Questions to check before holding",
+  "questionsHint": "Answer them in the field below and analyze again; the judgement may change.",
+  "suggestion": "Suggested",
+  "decisions": {
+    "NORMAL": "Normal",
+    "URGENT": "Urgent",
+    "REVIEW": "Needs review"
+  },
+  "decisionHint": {
+    "NORMAL": "Suggested as normal. Confirm against the original before deciding.",
+    "URGENT": "Suggested as urgent. Confirm against the original before deciding.",
+    "REVIEW": "The request alone is not enough. Check the questions."
+  },
+  "reviewNoAccept": "A needs-review result cannot be accepted as is. Choose a priority and apply an edit, or hold.",
+  "lastDecision": "Latest decision",
+  "noDecision": "No one has decided yet.",
+  "actions": {
+    "accept": "Accept",
+    "edit": "Edit and apply",
+    "hold": "Hold",
+    "confirmEdit": "Apply edit",
+    "confirmHold": "Record hold",
+    "cancelForm": "Back"
+  },
+  "editPriority": "Priority to apply",
+  "editNote": "Reason for the change",
+  "editNoteRequired": "Write the reason before applying.",
+  "holdNote": "Reason for holding (optional)",
+  "decisionNote": "Note (optional)",
+  "done": {
+    "ACCEPT": "Suggestion accepted and recorded in history.",
+    "EDIT": "Edited priority applied and recorded in history.",
+    "HOLD": "Hold recorded. Analyze again once the questions are answered.",
+    "CLOSE": "Follow-up confirmed and closed.",
+    "handoff": "Handoff recorded in the review history."
+  },
+  "readOnly": "Only members of the handling department can apply a decision.",
+  "cannotAnalyze": "This item cannot be analyzed right now.",
+  "closedNote": "Follow-up is closed. History is read-only.",
+  "input": {
+    "label": "Service impact and follow-up answers",
+    "help": "Note which service stopped, how many people are affected, whether a workaround exists, and answers to questions.",
+    "count": "{count}/{max}"
+  },
+  "analyze": "Analyze impact",
+  "reanalyze": "Analyze again",
+  "analyzing": "Analyzing",
+  "cancel": "Cancel",
+  "cancelled": "Analysis cancelled. Your input is kept.",
+  "manual": "Set priority manually",
+  "manualHint": "You can receive and prioritize with the existing buttons without analysis.",
+  "stale": {
+    "item": "This result belongs to another item and cannot be applied.",
+    "version": "The item changed meanwhile. Analyze again before applying.",
+    "input": "Your answers changed. Analyze again before applying.",
+    "superseded": "A newer analysis was requested; the earlier response was discarded.",
+    "dropped": "The item or your answers changed during analysis, so the response was discarded. Analyze again."
+  },
+  "errors": {
+    "timeout": "Analysis did not finish within 20 seconds. Try again or set the priority manually.",
+    "network": "Could not reach the server. Check the connection and try again.",
+    "conflict": "Someone changed this item first. It was reloaded; analyze again.",
+    "invalid": "The server rejected the input. Check what you entered.",
+    "forbidden": "You do not have permission for this action.",
+    "notFound": "The item was not found or impact review is turned off.",
+    "server": "The server could not process this. Try again shortly.",
+    "cancelled": "Cancelled.",
+    "code": "Error code {code}"
+  },
+  "sources": {
+    "title": "Sources and evidence",
+    "summaryCount": "{facts} facts, {similar} similar items",
+    "facts": "Facts from the request and history",
+    "missing": "Missing information",
+    "similar": "Similar items",
+    "similarEmpty": "No similar items among those you can view.",
+    "similarFailed": "Similar items could not be found",
+    "supportFailed": "Evidence could not be loaded. Analysis and decisions still work.",
+    "supportLoading": "Loading evidence",
+    "run": "Analysis details",
+    "provider": "Method",
+    "providers": {
+      "OLLAMA": "Local model",
+      "LOCAL": "Rule based"
+    },
+    "model": "Model",
+    "prompt": "Prompt version",
+    "latency": "Time taken",
+    "latencyValue": "{seconds}s",
+    "tokens": "Tokens",
+    "tokensValue": "in {in}, out {out}",
+    "runId": "Run",
+    "fallback": "The local model did not answer, so a rule-based result is shown instead.",
+    "noRun": "After analysis, the method and model used are listed here."
+  },
+  "handoff": {
+    "title": "Handoff",
+    "summaryReady": "Draft ready",
+    "summaryEmpty": "No draft",
+    "next": "Next step",
+    "draftLabel": "Handoff draft",
+    "draftHelp": "The edited text is saved to the review history as a handoff. 1 to {max} characters.",
+    "record": "Record handoff",
+    "discard": "Discard draft",
+    "restore": "Restore draft",
+    "discarded": "Draft discarded. Restore it or write your own.",
+    "noPermission": "A handoff can only be recorded on an item that can be analyzed.",
+    "empty": "No handoff draft. You can write one yourself.",
+    "tooLong": "Over {max} characters. Shorten it before recording."
+  },
+  "history": {
+    "title": "Review history",
+    "count": "{count}",
+    "empty": "No impact review history yet.",
+    "actions": {
+      "GENERATE": "Analysis generated",
+      "ACCEPT": "Accepted",
+      "EDIT": "Edited and applied",
+      "HOLD": "Held",
+      "CLOSE": "Follow-up closed",
+      "HANDOFF": "Handoff"
+    },
+    "suggested": "Suggested {decision}",
+    "applied": "Applied {priority}",
+    "run": "Run {run}"
+  },
+  "close": {
+    "title": "Follow-up",
+    "help": "Confirm the finished work and close the impact review.",
+    "note": "Confirmation note",
+    "submit": "Confirm and close"
+  }
+}

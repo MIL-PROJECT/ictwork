@@ -153,6 +153,7 @@ class WorkAccess(
  */
 @Component
 class PlanRules(
+    private val reviewPolicy: kr.ictwork.ai.review.ReviewPolicy,
     private val personnelRepository: PersonnelRepository,
     private val equipmentRepository: EquipmentRepository,
     private val workPlanSlotRepository: WorkPlanSlotRepository,
@@ -162,6 +163,7 @@ class PlanRules(
 ) {
     /** itemId: 계획을 세우는 처리 건(업무 등록처럼 아직 없으면 null) */
     fun validate(plan: PlanInput, rosterScope: Set<Long>, itemId: Long?, excludeDocId: Long?) {
+        if (plan.autoComplete && reviewPolicy.requiresSecondReviewer(itemId)) throw badRequest("SECOND_REVIEW_REQUIRED", "지원실 검토 모드에서는 자동 완료를 사용할 수 없습니다.")
         if (plan.slots.isEmpty() || plan.slots.size > 20) throw badRequest("PLAN_SLOTS_INVALID", "계획 칸은 1~20개로 정합니다.")
         val people = personnelRepository.findAllById(plan.slots.flatMap { it.personnelIds }.toSet()).associateBy { checkNotNull(it.id) }
         val equipment = equipmentRepository.findAllById(plan.slots.flatMap { it.equipmentIds }.toSet()).associateBy { checkNotNull(it.id) }

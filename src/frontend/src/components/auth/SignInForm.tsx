@@ -33,6 +33,20 @@ export default function SignInForm() {
   // failed: 아이디·비밀번호가 틀림(입력 칸 표시), error: 그 밖의 오류
   const [error, setError] = useState<"failed" | "error" | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const plusDemo = import.meta.env.VITE_OMNIS_PLUS === "demo" && window.location.hostname === "127.0.0.1";
+  const openSample = async () => {
+    setSubmitting(true);
+    setError(null);
+    try {
+      // Public demo credentials, stripped by Vite in a standard build.
+      await signIn("bn1-co1-admin", "Local-Demo-Init!26");
+      navigate("/ai", { replace: true });
+    } catch (err) {
+      setError(err instanceof ApiError && err.status === 401 ? "failed" : "error");
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -73,6 +87,17 @@ export default function SignInForm() {
               </p>
             )}
           </div>
+          {plusDemo && (
+            <div className="mb-5 rounded-2xl bg-brand-50 p-4 dark:bg-brand-500/10">
+              <button type="button" data-testid="plus-sample" disabled={submitting} onClick={openSample}
+                className="w-full rounded-xl bg-brand-600 py-3 text-sm font-bold text-white transition hover:bg-brand-700 disabled:opacity-60">
+                AI+ 체험 시작
+              </button>
+              <p className="mt-2 text-center text-xs text-gray-600 dark:text-gray-300">
+                가상 업무 데이터 · 내 PC에서 실행 · 실제 정보 입력 금지
+              </p>
+            </div>
+          )}
           <form onSubmit={handleSubmit}>
             <div className="space-y-[18px]">
               <div>

@@ -2,3 +2,8 @@
 src/frontend/public/licenses/*.txt -text -whitespace
 src/frontend/src/assets/fonts/legacy/LICENSE.txt -text -whitespace
 src/frontend/src/icons/LEGACY-MATERIAL-LICENSE.txt -text -whitespace
+
+src/backend/gradlew text eol=lf
+web/*.sh text eol=lf
+mac/*.command text eol=lf
+mac/*.sh text eol=lf

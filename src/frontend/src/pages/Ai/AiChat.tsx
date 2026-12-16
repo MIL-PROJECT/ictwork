@@ -16,6 +16,9 @@ import { nextLocalId, useAiAsk } from "@/components/ai/useAiAsk";
 import ProposalButtons from "@/components/assist/ProposalButtons";
 import PageMeta from "@/components/common/PageMeta";
 import AiWorkbench from "@/components/ai/AiWorkbench";
+import PlusHome from "@/components/plus/PlusHome";
+import { UI_COPY, plusLang } from "@/components/plus/plusModes";
+import { usePlusConfig } from "@/components/plus/usePlusEnabled";
 import useViewportPanel from "@/hooks/useViewportPanel";
 import { useAssist } from "@/context/AssistContext";
 import { AiIcon, AlertHexaIcon, InfoIcon } from "@/icons";
@@ -40,11 +43,15 @@ const DISCARD_TRIES = 5; // 빈 대화 지우기를 1초 간격으로 몇 번까
  */
 export default function AiChat() {
   const { t } = useTranslation("ai");
-  const { t: tc } = useTranslation();
+  const { t: tc, i18n } = useTranslation();
   const { t: tf } = useTranslation("frameAdmin");
   const { state: busy, ask, stop } = useAiAsk();
   const { ref: viewportRef, height: panelHeight } = useViewportPanel();
-  const [mode, setMode] = useState<"chat" | "analysis">("chat");
+  // AI+가 켜진 서버면 AI+ 홈이 첫 탭·기본 탭. 사용자가 탭을 고르기 전까지는 서버 설정에 따라 정한다
+  const plus = usePlusConfig();
+  const plusCopy = UI_COPY[plusLang(i18n.resolvedLanguage ?? i18n.language)];
+  const [chosen, setMode] = useState<"plus" | "chat" | "analysis" | null>(null);
+  const mode = chosen === "plus" && !plus.enabled ? "chat" : chosen ?? (plus.enabled ? "plus" : "chat");
   const { setPageConversation, startTask, turnSignal, notifyTurn } = useAssist();
   const [status, setStatus] = useState<AiStatus | null>(null);
   const [statusError, setStatusError] = useState<"off" | "error" | null>(null); // off: AI가 꺼져 있음(서버 404)
@@ -236,25 +243,32 @@ export default function AiChat() {
       <PageMeta titleKey="sidebar.items.aiChat" />
       <header className="ai-page-heading">
         <div><h1>{tc("sidebar.items.aiChat")}</h1><p>{t("workspace.description")}</p></div>
-        <details className="ai-help"><summary><InfoIcon aria-hidden />{t("workspace.help")}</summary><div>{tf("ai.banner")}<p>{t("workspace.localHelp")}</p></div></details>
+        <details className="ai-help"><summary><InfoIcon aria-hidden />{t("workspace.help")}</summary><div>{mode === "plus" ? plusCopy.help : <>{tf("ai.banner")}<p>{t("workspace.localHelp")}</p></>}</div></details>
       </header>
       <div className="ai-toolbar">
         <div role="group" aria-label={t("workspace.mode")} className="ai-mode-switch">
-          <button type="button" aria-pressed={mode === "chat"} onClick={() => setMode("chat")}>{t("workspace.chat")}</button>
+          {plus.enabled && <button type="button" data-testid="ai-tab-plus" aria-pressed={mode === "plus"} onClick={() => setMode("plus")}>{plusCopy.homeTab}</button>}
+          <button type="button" aria-pressed={mode === "chat"} onClick={() => setMode("chat")}>{plus.enabled ? plusCopy.legacy : t("workspace.chat")}</button>
           <button type="button" aria-pressed={mode === "analysis"} onClick={() => setMode("analysis")}>{t("workspace.analysis")}</button>
         </div>
-        {status?.provider && <p className="ai-provider" title={status.model} role="status">{mode === "analysis" ? t("workspace.localAnalysis") : `${status.provider} · ${status.model}`}</p>}
+        {/* 기존 질의응답과 분석은 AI+ 모델 선택과 별개로 표시한다. */}
+        {mode !== "plus" && status?.provider && <p className="ai-provider" title={status.model} role="status">{mode === "analysis" ? t("workspace.localAnalysis") : `${status.provider} · ${status.model}`}</p>}
       </div>
-      {unreachable && (
+      {mode !== "plus" && unreachable && (
         <p role="alert" className="ai-alert flex items-start gap-2.5 rounded-xl bg-warning-50 px-4 py-2 text-[13px] text-warning-800 dark:bg-warning-500/15 dark:text-warning-300">
           <AlertHexaIcon className="mt-0.5 size-4 shrink-0 [&_path]:fill-current" aria-hidden="true" />
           {t("unreachable")}
         </p>
       )}
-      {statusError && (
+      {mode !== "plus" && statusError && (
         <p role="alert" className="ai-alert rounded-xl bg-error-50 px-4 py-2 text-[13px] text-error-600 dark:bg-error-500/10 dark:text-error-400">
           {t(statusError === "off" ? "off" : "statusError")}
         </p>
+      )}
+      {plus.enabled && (
+        <div hidden={mode !== "plus"} className="custom-scrollbar min-h-0 flex-1 overflow-y-auto">
+          <PlusHome model={plus.model} />
+        </div>
       )}
       <div hidden={mode !== "chat"} className="ai-workspace" onKeyDown={e => { if (e.key === "Escape" && listOpen) { setListOpen(false); toggleRef.current?.focus(); } }}>
         <ConversationList

@@ -377,6 +377,7 @@ class WorkRequestService(
 @Service
 @Transactional(isolation = Isolation.READ_COMMITTED)
 class WorkItemService(
+    private val reviewPolicy: kr.ictwork.ai.review.ReviewPolicy,
     private val accessPolicy: AccessPolicy,
     private val workItemRepository: WorkItemRepository,
     private val workRequestRepository: WorkRequestRepository,
@@ -490,6 +491,7 @@ class WorkItemService(
     fun setAutoComplete(loginId: String, id: Long, input: AutoCompleteInput) {
         val (actor, item) = processable(loginId, id, input.version)
         requireStatus(item, WorkStatuses.PLANNED)
+        if (input.autoComplete && reviewPolicy.requiresSecondReviewer(id)) throw badRequest("SECOND_REVIEW_REQUIRED", "검토한 건은 다른 결재자의 완료 승인이 필요합니다.")
         item.autoComplete = input.autoComplete
         item.autoCompleteAt = if (input.autoComplete) item.endAt() else null
         item.autoCompleteByAccountId = if (input.autoComplete) actor.account.id else null
@@ -565,6 +567,7 @@ class WorkItemService(
     fun autoComplete(id: Long) {
         val item = workItemRepository.findById(id).orElse(null) ?: return
         val at = item.autoCompleteAt ?: return
+        if (reviewPolicy.requiresSecondReviewer(id)) return
         if (item.status != WorkStatuses.PLANNED || !item.autoComplete || at.isAfter(workActions.now())) return
         if (approvalService.docsOfWorkItem(id).any { it.status == DocStatuses.IN_PROGRESS }) return
         val enabler = item.autoCompleteByAccountId?.let { accountRepository.findById(it).orElse(null) }

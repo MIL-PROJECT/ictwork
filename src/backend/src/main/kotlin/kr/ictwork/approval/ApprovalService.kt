@@ -248,6 +248,7 @@ data class DocListItem(
  */
 @Service
 class ApprovalService(
+    private val reviewPolicy: kr.ictwork.ai.review.ReviewPolicy,
     private val accessPolicy: AccessPolicy,
     private val docRepository: ApprovalDocRepository,
     private val stepRepository: ApprovalStepRepository,
@@ -524,6 +525,9 @@ class ApprovalService(
     // ---------- 내부 ----------
 
     private fun createSteps(doc: ApprovalDoc, steps: List<StepInput>) {
+        if (doc.docType == DocTypes.COMPLETE && reviewPolicy.requiresSecondReviewer(doc.workItemId) && (steps.size < 2 || steps.last().accountId == doc.drafterAccountId)) {
+            throw badRequest("SECOND_REVIEW_REQUIRED", "지원실 검토 모드에서는 다른 결재자가 완료를 승인해야 합니다.")
+        }
         if (steps.isEmpty()) throw badRequest("STEPS_REQUIRED", "결재 경로에 한 명 이상 넣어야 합니다(본인만 넣으면 바로 처리됩니다).")
         StepKinds.problem(steps.map { it.kind })?.let { throw badRequest("STEPS_INVALID", it) }
         if (steps.map { it.accountId }.toSet().size != steps.size) throw badRequest("STEPS_INVALID", "같은 사람을 결재 경로에 두 번 넣을 수 없습니다.")

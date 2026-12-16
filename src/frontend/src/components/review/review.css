@@ -1,0 +1,139 @@
+/*
+ * 영향 검토 (capstone/design-notes.md): 결재란 도장 한 곳만 눈에 띄게, 나머지는 OMNIS 판 위에서 조용하게.
+ * 한글 조판: 어절 단위 줄바꿈, 엄격한 줄 나눔, 본문 행간 1.7, 한 줄 40자 안팎
+ */
+
+.impact-review :where(p, li, blockquote, dd, dt, summary, label, legend) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+.impact-review :where(p, li, blockquote) {
+  text-wrap: pretty;
+}
+
+/* 원문 인용: 왼쪽 먹선 하나로 인용임을 보이고, 읽는 글은 조금 크고 행간을 넉넉히 */
+.impact-quote {
+  max-width: 34em;
+  border-inline-start: 3px solid var(--color-brand-500);
+  padding-inline-start: 0.875rem;
+  font-size: 14px;
+  line-height: 1.75;
+  letter-spacing: -0.005em;
+  color: var(--color-gray-800);
+}
+
+.impact-prose {
+  max-width: 36em;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: var(--color-gray-700);
+}
+
+/* 결재란 도장: 머리 칸(제안) + 판정 칸. 판정 글자가 이 구역의 유일한 강조 */
+.impact-stamp {
+  display: inline-grid;
+  min-width: 8.5rem;
+  border: 1.5px solid currentColor;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px var(--color-white), inset 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent);
+  background: var(--color-white);
+  text-align: center;
+}
+
+.impact-stamp > .impact-stamp-head {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  padding: 3px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.impact-stamp > .impact-stamp-word {
+  padding: 6px 14px 8px;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* 결과가 처음 도착했을 때 한 번만: 도장이 찍히듯 작아지며 자리 잡는다 */
+.impact-stamp[data-fresh="true"] {
+  animation: impact-stamp-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes impact-stamp-in {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .impact-stamp[data-fresh="true"] {
+    animation: none;
+  }
+}
+
+/* 접이식 구역: 기본 삼각형 대신 오른쪽 꺾쇠, 열리면 돌아간다 */
+.impact-fold > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.impact-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.impact-fold > summary::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-inline-start: 4px;
+  border-right: 1.5px solid var(--color-gray-500);
+  border-bottom: 1.5px solid var(--color-gray-500);
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 150ms ease;
+}
+
+.impact-fold[open] > summary::after {
+  transform: rotate(225deg) translateY(-2px);
+}
+
+.impact-fold > summary:focus-visible,
+.impact-review :where(button, a, textarea, input):focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .impact-fold > summary::after {
+    transition: none;
+  }
+}
+
+.dark .impact-quote {
+  border-inline-start-color: var(--color-brand-300);
+  color: rgb(255 255 255 / 0.9);
+}
+
+.dark .impact-prose {
+  color: rgb(255 255 255 / 0.8);
+}
+
+.dark .impact-stamp {
+  background: transparent;
+  box-shadow: none;
+}
+
+@media print {
+  .impact-review .impact-fold:not([open]) {
+    display: none;
+  }
+}

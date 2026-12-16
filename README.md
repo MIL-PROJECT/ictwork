@@ -1,3 +1,7 @@
+> **[OMNIS AI+ Studio 3.0 시작하기](studio/README.md)** · [Mac 소스 빌드](mac/README.md) · [합성 평가 예시](studio/cases.json)
+>
+> 이 브랜치에서는 Studio 안내를 먼저 확인하세요. 아래에는 기존 팀 프로젝트의 개발 안내를 보존했습니다.
+
 # OMNIS — 정보통신 업무 통합 관리체계 (저장소: ictwork)
 
 부대 운영 및 정보통신체계 운용 효율화 웹서비스.

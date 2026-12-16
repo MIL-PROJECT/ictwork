@@ -11,6 +11,9 @@ import { DocHistory, PlanSummary } from "@/components/work/DocViews";
 import { formatDateTime, formatSchedule, idParam, isNotFound, TEXTAREA_CLASS, useWorkError, viewFromOf, withFrom } from "@/components/work/format";
 import ItemActionDialog, { type ItemAction } from "@/components/work/ItemActionDialog";
 import RequestFields from "@/components/work/RequestFields";
+import ImpactReview from "@/components/review/ImpactReview";
+import { openPlus } from "@/components/plus/plusApi";
+import { usePlusEnabled } from "@/components/plus/usePlusEnabled";
 import { useOrgData } from "@/hooks/useOrgData";
 import { CalenderIcon, ChatIcon, DocsIcon, PaperClipIcon, TaskIcon, TimeIcon } from "@/icons";
 import { clip } from "@/utils";
@@ -35,6 +38,7 @@ export default function ItemDetail() {
 }
 
 function ItemDetailPage() {
+  const showPlus = usePlusEnabled();
   const { t } = useTranslation("work");
   const { t: tf } = useTranslation("file");
   const { t: tw } = useTranslation("frameWork");
@@ -168,6 +172,25 @@ function ItemDetailPage() {
               {item.request.requesterDepartmentId !== null && ` (${paths.get(item.request.requesterDepartmentId) ?? ""})`}
             </InfoRow>
           </SummaryBar>
+          {showPlus && (
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-brand-700 dark:text-brand-300">
+              <button type="button" className="rounded-lg bg-brand-50 px-3 py-2 hover:bg-brand-100 dark:bg-brand-500/15"
+                onClick={() => openPlus({ mode: "TODAY" })}>AI+ 이 업무만 요약</button>
+              <button type="button" data-testid="plus-reply-item" className="rounded-lg bg-brand-50 px-3 py-2 hover:bg-brand-100 dark:bg-brand-500/15"
+                onClick={() => openPlus({ mode: "REPLY", text: item.request.content })}>AI+ 요청 내용으로 회신 작성</button>
+            </div>
+          )}
+
+          {/* 영향 검토 (capstone 계약): 기능이 꺼진 서버(404·403)면 그리지 않아 기존 화면 그대로. 버전은 이 처리 건의 실제 version */}
+          <ImpactReview
+            itemId={item.id}
+            version={item.version}
+            canProcess={item.canProcess}
+            requestContent={item.request.content}
+            requestHref={withFrom(`/work/requests/${item.request.id}`, from)}
+            onChanged={load}
+            onManual={item.canProcess && !["DONE", "REJECTED", "TRANSFERRED"].includes(item.status) ? () => setAction("priority") : undefined}
+          />
 
           <Section
             icon={<DocsIcon />}

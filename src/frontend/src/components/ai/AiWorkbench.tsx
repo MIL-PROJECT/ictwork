@@ -1,8 +1,10 @@
 import { analyzeWork, type AnalysisFeature, type AnalysisResult } from "@/api/aiAnalysis";
+import { apiFetch } from "@/api/client";
 import { AiIcon, LegacyBuildIcon, SearchIcon, PieChartIcon } from "@/icons";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import ReviewQueue, { LexicalTriageNote } from "./ReviewQueue";
 
 const features = [
   { key: "SUMMARY", icon: PieChartIcon }, { key: "TRIAGE", icon: AiIcon },
@@ -18,6 +20,16 @@ export default function AiWorkbench({ disabled }: { disabled: boolean }) {
   const pending = useRef<AbortController | null>(null);
   const epoch = useRef(0);
   useEffect(() => () => { epoch.current++; pending.current?.abort(); }, []);
+  // 접수 건 영향 검토 진입점·어휘 안내는 서버 설정이 켜졌다고 확인될 때만 (처음·꺼짐·구서버 404·오류는 숨기고 접수 목록도 읽지 않음)
+  const [reviewEnabled, setReviewEnabled] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    apiFetch<{ enabled?: unknown } | null>("/api/ai/review/config", { signal: controller.signal }).then(
+      config => { if (!controller.signal.aborted) setReviewEnabled(config?.enabled === true); },
+      () => { if (!controller.signal.aborted) setReviewEnabled(false); },
+    );
+    return () => controller.abort();
+  }, []);
   function invalidate() { epoch.current++; pending.current?.abort(); setResult(null); setError(""); setBusy(false); }
   function choose(next: AnalysisFeature) { invalidate(); setFeature(next); }
   async function submit(event: FormEvent) {
@@ -39,12 +51,15 @@ export default function AiWorkbench({ disabled }: { disabled: boolean }) {
     <div className="ai-analysis-features" role="group" aria-label={t("analysis.features")}>
       {features.map(({ key, icon: Icon }) => <button type="button" key={key} aria-pressed={key === feature} onClick={() => choose(key)}><Icon aria-hidden /><span>{t(`analysis.${key}.label`)}</span></button>)}
     </div>
+    {/* 실제 접수 대기 건으로 가는 영향 검토 진입점 (기존 접수 목록 API, 최대 3건) */}
+    {reviewEnabled && <ReviewQueue />}
     <div className="ai-analysis-layout">
       <form className="ai-analysis-input omnis-panel" onSubmit={event => void submit(event)}>
         <div className="ai-analysis-fields custom-scrollbar">
           <h2>{t(`analysis.${feature}.label`)}</h2><p>{t(`analysis.${feature}.description`)}</p>
           {needsTitle && <label>{t("analysis.title")}<input value={title} minLength={2} maxLength={200} required onChange={e => { invalidate(); setTitle(e.target.value); }} placeholder={t("analysis.titlePlaceholder")} /></label>}
           {feature === "TRIAGE" && <><label>{t("analysis.symptoms")}<textarea rows={3} maxLength={2000} value={description} onChange={e => { invalidate(); setDescription(e.target.value); }} /></label><label>{t("analysis.impact")}<input maxLength={500} value={serviceImpact} onChange={e => { invalidate(); setImpact(e.target.value); }} /></label></>}
+          {reviewEnabled && feature === "TRIAGE" && <LexicalTriageNote />}
           <p className="ai-analysis-note">{t("analysis.rulesHelp")}</p>
         </div>
         <div className="ai-analysis-submit"><button type="submit" disabled={disabled || busy || needsTitle && title.trim().length < 2}>{busy ? t("analysis.running") : t("analysis.run")}</button>{busy && <button type="button" onClick={invalidate}>{t("input.cancel")}</button>}</div>

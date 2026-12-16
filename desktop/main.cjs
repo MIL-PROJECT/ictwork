@@ -16,8 +16,11 @@ const resources = development ? path.resolve(process.env.OMNIS_DEV_RESOURCES) : 
 const developmentOrigin = development ? new URL(process.env.OMNIS_DEV_URL).origin : null;
 const pathHelper = path.join(development ? path.join(resources, 'app') : __dirname, 'windows-ansi.exe');
 const customProfile = app.commandLine.getSwitchValue('user-data-dir');
+const plusEdition = !development && fs.existsSync(path.join(resources, 'plus.flag'));
 const bundledFinalDataset = fs.existsSync(path.join(resources, 'final-db/manifest.json'));
-const profile = customProfile ? path.resolve(customProfile) : development ? path.resolve(__dirname, '../output/dev/profile') : path.join(app.getPath('appData'), bundledFinalDataset ? 'OMNIS Desktop Final' : 'OMNIS Desktop Main');
+const studio = plusEdition && fs.existsSync(path.join(resources, 'studio.flag'));
+const profile = plusEdition ? path.join(app.getPath('appData'), studio ? 'OMNIS AI Plus Studio' : 'OMNIS AI Plus') :
+  customProfile ? path.resolve(customProfile) : development ? path.resolve(__dirname, '../output/dev/profile') : path.join(app.getPath('appData'), bundledFinalDataset ? 'OMNIS Desktop Final' : 'OMNIS Desktop Main');
 app.setPath('userData', profile);
 const state = path.join(profile, 'service');
 const data = path.join(state, 'mysql-data');
@@ -28,6 +31,7 @@ const demoHash = '$2b$12$yk3bmg6ARaWcA.OpWOIw2O3qMsEMtghYpzecJw58Td8xB2fG/RxXu';
 const seedHash = '$2a$10$OZda4fvZaA5H42SMfEp0.enXwl2cqzAflMS4D9PQgDEteVwMA6NQm';
 let window;
 let backend;
+let inference;
 let database;
 let mysqlPort;
 let credentials;
@@ -108,6 +112,7 @@ function status(title, detail = '') {
 }
 
 async function start() {
+  if (plusEdition && bundledFinalDataset) throw new Error('AI+는 독립 시연 DB만 사용합니다.');
   fs.mkdirSync(state, { recursive: true });
   const config = path.join(state, 'credentials.json');
   if (!fs.existsSync(config)) {
@@ -119,7 +124,18 @@ async function start() {
     throw new Error('Invalid desktop database configuration');
   }
 
-  status('OMNIS 시작 중', '시연 데이터베이스를 준비하고 있습니다.');
+  let llmPort;
+  if (plusEdition) {
+    llmPort = await freePort();
+    const home = path.join(state, 'inference');
+    fs.mkdirSync(home, { recursive: true });
+    inference = run(path.join(resources, 'ollama', 'ollama.exe'), ['serve'], 'inference.log', {
+      ...process.env, HOME: home, USERPROFILE: home, OLLAMA_HOST: '127.0.0.1:' + llmPort,
+      OLLAMA_MODELS: path.join(resources, 'models'), OLLAMA_NO_CLOUD: '1', OLLAMA_NOPRUNE: '1',
+      OLLAMA_MAX_LOADED_MODELS: '1', OLLAMA_NUM_PARALLEL: '1', OLLAMA_CONTEXT_LENGTH: '4096', OLLAMA_KEEP_ALIVE: '10m',
+    });
+  }
+  status(plusEdition ? 'OMNIS AI+ 시작 중' : 'OMNIS 시작 중', '시연 데이터베이스를 준비하고 있습니다.');
   const initialized = path.join(state, 'mysql-initialized');
   if (!fs.existsSync(initialized)) {
     await writeMysqlOptions();
@@ -195,7 +211,15 @@ async function start() {
   const webPort = development ? Number(process.env.OMNIS_DEV_BACKEND_PORT) : await freePort();
   const origin = 'http://127.0.0.1:' + webPort;
   backend = run(java, [
+    ...(plusEdition ? ['-Xmx640m', '-XX:ActiveProcessorCount=4', '-Dfile.encoding=UTF-8'] : []),
     '-jar', war, '--server.address=127.0.0.1', '--server.port=' + webPort, '--spring.profiles.active=demo',
+    ...(plusEdition ? [
+      '--spring.flyway.locations=classpath:db/migration,classpath:db/seed,classpath:db/plus',
+      '--ictwork.ai.enabled=true', '--ictwork.ai.provider=LOCAL', '--ictwork.plus.enabled=true',
+      ...(studio ? ['--ictwork.plus.cloud-enabled=true'] : []),
+      '--ictwork.review.enabled=true', '--ictwork.review.variant=A', '--ictwork.review.model=qwen2.5:3b',
+      '--ictwork.review.port=' + llmPort,
+    ] : []),
   ], 'spring.log', {
     ...process.env,
     SPRING_DATASOURCE_URL: 'jdbc:mysql://127.0.0.1:' + mysqlPort + '/ictwork?connectionTimeZone=%2B09:00&forceConnectionTimeZoneToSession=true&preserveInstants=false&characterEncoding=UTF-8',
@@ -216,10 +240,18 @@ async function start() {
   // Provision only the unchanged synthetic account from the demo seed.
   await check(client('mysql', ['--database=ictwork', '--execute=' +
     "UPDATE account SET password_hash='" + demoHash + "', password_change_required=FALSE " +
-    "WHERE login_id='bn1-co1-admin' AND password_hash='" + seedHash + "'"], credentials.root),
+    (plusEdition ? "WHERE login_id IN ('bn1-co1-admin','sysadmin')" : "WHERE login_id='bn1-co1-admin'") +
+    " AND password_hash='" + seedHash + "'"], credentials.root),
   'Demo account setup');
 
   const uiOrigin = developmentOrigin ?? origin;
+  if (plusEdition) {
+    window.webContents.setWindowOpenHandler(({url}) => {
+      if (new URL(url).origin === uiOrigin) void window.loadURL(url).catch(() => {});
+      return { action: 'deny' };
+    });
+    window.on('page-title-updated', (event) => event.preventDefault());
+  }
   window.webContents.on('will-navigate', (event, target) => {
     if (new URL(target).origin !== uiOrigin) event.preventDefault();
   });
@@ -232,6 +264,13 @@ async function start() {
 }
 
 async function shutdown() {
+  if (inference?.child.pid && inference.child.exitCode === null && !inference.child.killed) {
+    // Only this profile's server and its child runner belong to this app.
+    try {
+      execFileSync('taskkill.exe', ['/PID', String(inference.child.pid), '/T', '/F'], { windowsHide: true, timeout: 6000 });
+    } catch { inference.child.kill(); }
+    await Promise.race([inference.done, delay(2500)]);
+  }
   if (backend) {
     backend.child.kill();
     await Promise.race([backend.done, delay(3000)]);
@@ -268,7 +307,7 @@ if (!app.requestSingleInstanceLock()) {
   void app.whenReady().then(() => {
     window = new BrowserWindow({
       show: !(development && process.env.OMNIS_DEV_HEADLESS === '1'),
-      width: 1440, height: 950, title: 'OMNIS', icon: path.join(__dirname, 'omnis.ico'),
+      width: 1440, height: 950, title: studio ? 'OMNIS AI+ Studio' : plusEdition ? 'OMNIS AI+  ·  로컬 체험판' : 'OMNIS', icon: path.join(__dirname, 'omnis.ico'),
       webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
     });
     window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
