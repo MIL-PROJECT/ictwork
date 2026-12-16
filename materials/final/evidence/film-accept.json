@@ -1,0 +1,18 @@
+{
+  "scene": "accept",
+  "marks": {
+    "found": 2.6,
+    "acceptStep": 4.448,
+    "received": 7.324,
+    "aftertasks": 9.233,
+    "foundDetail": 10.281,
+    "receivedDetail": 12.823,
+    "end": 14.537
+  },
+  "events": {
+    "4.872": [
+      "work/items/850008/receive",
+      204
+    ]
+  }
+}

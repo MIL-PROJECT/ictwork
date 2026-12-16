@@ -45,7 +45,7 @@ const COMPOSE: PlusMode[] = ["ASK", "WRITE", "MINUTES", "REPLY"];
 type Review = PlusPreview & { expiresAt: number };
 
 /**
- * AI+ 작업 패널: 넓은 화면은 오른쪽 패널, [넓게 보기]는 가운데 확장 창. 결과·초안은 이 컴포넌트 상태에만 있고 닫으면 사라진다.
+ * AI 작업 패널: 넓은 화면은 오른쪽 패널, [넓게 보기]는 가운데 확장 창. 결과·초안은 이 컴포넌트 상태에만 있고 닫으면 사라진다.
  * 실행마다 번호(epoch)를 매겨 취소·모드 변경·재실행 뒤 늦게 온 응답은 버린다
  */
 export default function PlusPanel(p: PlusPanelProps) {

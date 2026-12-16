@@ -1,0 +1,84 @@
+{
+ "followUp": {
+  "provider": "OLLAMA",
+  "model": "qwen2.5:3b",
+  "elapsedMs": 259,
+  "mode": "DOCUMENT",
+  "draft": "예약할 때에는 회의 목적, 예상 인원, 시작 시각과 종료 시각을 입력합니다. [1]\n일정이 겹치면 기존 예약자와 대체 시간대를 협의합니다. 변경이 확정되면 참석자에게 새 일정을 공유합니다. [2]\n회의를 취소할 때에는 다른 팀이 이용할 수 있도록 예약을 해제합니다. [3]",
+  "actions": [
+   "AI가 먼저 확인하도록 고른 근거 [4] 사내 IT 신규 입사자 교육 일정.txt · 4행",
+   "인용한 행을 원문과 대조하세요. ‘지난주’ 같은 표현은 문서 작성 시점 기준입니다."
+  ],
+  "warning": null,
+  "sources": [
+   {
+    "title": "사내 IT 회의실 예약 안내.txt · 3행",
+    "detail": "예약할 때에는 회의 목적, 예상 인원, 시작 시각과 종료 시각을 입력합니다.",
+    "href": "/department/docs?box=5&folder=1750000&file=1750003"
+   },
+   {
+    "title": "사내 IT 회의실 예약 안내.txt · 4행",
+    "detail": "일정이 겹치면 기존 예약자와 대체 시간대를 협의합니다. 변경이 확정되면 참석자에게 새 일정을 공유합니다.",
+    "href": "/department/docs?box=5&folder=1750000&file=1750003"
+   },
+   {
+    "title": "사내 IT 회의실 예약 안내.txt · 5행",
+    "detail": "회의를 취소할 때에는 다른 팀이 이용할 수 있도록 예약을 해제합니다.",
+    "href": "/department/docs?box=5&folder=1750000&file=1750003"
+   },
+   {
+    "title": "사내 IT 신규 입사자 교육 일정.txt · 4행",
+    "detail": "13시에는 공유 문서 검색을 실습하고 13시 25분부터는 회의실 예약 신청서를 작성합니다.",
+    "href": "/department/docs?box=5&folder=1750000&file=1750005"
+   }
+  ],
+  "facts": [
+   {
+    "label": "검색 범위",
+    "value": "사내 IT 예시 및 로컬 지정 문서"
+   },
+   {
+    "label": "검색 대상 본문",
+    "value": "6건"
+   },
+   {
+    "label": "일치 문서",
+    "value": "3건"
+   },
+   {
+    "label": "인용 구절",
+    "value": "4개"
+   }
+  ],
+  "trace": [
+   {
+    "tool": "DOCUMENT",
+    "label": "문서 본문",
+    "count": 4,
+    "ms": 18
+   }
+  ],
+  "scope": "현재 계정의 사무 자료를 다시 조회했습니다. 번호는 원문 또는 집계에 포함된 사례입니다. 이전 질문에서 이어받은 주제와 새 조건으로 조회했습니다. 주제어 ‘회의실’ 예시 6종과 ‘사내 IT 로컬’로 지정한 문서에서 찾았습니다."
+ },
+ "checks": {
+  "otherAccount": 409,
+  "otherSession": 409,
+  "unauth": 403,
+  "tooLong": 400,
+  "OPENAI": {
+   "previewOnly": true,
+   "expires": 120,
+   "externalCalls": 0
+  },
+  "ANTHROPIC": {
+   "previewOnly": true,
+   "expires": 120,
+   "externalCalls": 0
+  },
+  "GEMINI": {
+   "previewOnly": true,
+   "expires": 120,
+   "externalCalls": 0
+  }
+ }
+}

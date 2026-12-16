@@ -1,4 +1,4 @@
-"""Local OMNIS Studio launcher. Only uses the Python standard library."""
+"""Local OMNIS launcher. Only uses the Python standard library."""
 import fcntl
 import hashlib
 import http.client
@@ -125,7 +125,7 @@ def release():
     spec = read(folder / "release.json")
     sha = spec["sha256"]
     expected_origin = "local-build" if local else "studio-release"
-    check(spec["version"] == "3.0.0" and spec.get("origin") == expected_origin
+    check(spec["version"] == "3.0.1" and spec.get("origin") == expected_origin
           and re.fullmatch("[a-f0-9]{64}", sha),
           "빌드 정보가 올바르지 않습니다. 해당 브랜치의 파일을 확인하세요.")
     bundled = Path(os.environ.get("OMNIS_WAR_PATH") or folder / "omnis.war")
@@ -394,7 +394,7 @@ def start():
     if changing:
         old = tuple(map(int, current["version"].split(".")))
         new = tuple(map(int, spec["version"].split(".")))
-        check(new >= old, "이전 버전으로 DB를 열 수 없습니다. 최신 Studio 브랜치을 확인하세요.")
+        check(new >= old, "이전 버전으로 DB를 열 수 없습니다. 최신 시연 브랜치를 확인하세요.")
     if changing or not INDEX_ENGINE.exists() or not healthy():
         java, mysqld, ollama = tools()
         stop()
@@ -410,8 +410,8 @@ def start():
             stop()
             raise
     origin = f"http://{HOST}:{runtime['web']['port']}/signin"
-    print("OMNIS AI+ Studio", spec["version"], origin, flush=True)
-    print("일반 체험은 ‘AI+ 체험 시작’ 버튼을 사용하세요. sysadmin 최초 암호 파일", LOGIN)
+    print("OMNIS", spec["version"], origin, flush=True)
+    print("일반 체험은 ‘시연 시작’ 버튼을 사용하세요. sysadmin 최초 암호 파일", LOGIN)
     if os.environ.get("OMNIS_NO_BROWSER") != "1":
         sp.run(["/usr/bin/open", origin], check=False)
 

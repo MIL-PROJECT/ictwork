@@ -5,7 +5,7 @@ A=R.parent
 dist=A/'dist'
 dist.mkdir(exist_ok=True)
 studio=bool(os.environ.get('OMNIS_AI_WORK'))
-out=dist/('OMNIS-AI-Plus-Studio-Setup.exe' if studio else 'OMNIS-AI-Plus-Setup.exe')
+out=dist/('OMNIS-Setup.exe' if studio else 'OMNIS-AI-Plus-Setup.exe')
 cache=A/'runtime.zip'
 def digest(p):
     with p.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
@@ -38,11 +38,11 @@ def basezip(z):
 def finish(z):
     for name in ('omnis.ico','main.cjs','legacy-schema.cjs','final-dataset.cjs'):
         add(z,P/'desktop'/name,'resources/app/'+name)
-    metadata={'name':'omnis-ai-plus','version':'1.0.0','productName':'OMNIS AI+','main':'main.cjs','private':True}
+    metadata={'name':'omnis-ai-plus','version':'1.0.0','productName':'OMNIS','main':'main.cjs','private':True}
     def inline(name,b):
         z.writestr(name,b);manifest[name]=hashlib.sha256(b).hexdigest()
     if studio:
-        metadata.update(name='omnis-ai-plus-studio',version='3.0.0',productName='OMNIS AI+ Studio')
+        metadata.update(name='omnis-ai-plus-studio',version='3.0.1',productName='OMNIS')
         inline('resources/studio.flag',b'omnis-studio-2')
     inline('resources/app/package.json',json.dumps(metadata).encode())
     inline('resources/plus.flag',b'omnis-ai-plus-1')

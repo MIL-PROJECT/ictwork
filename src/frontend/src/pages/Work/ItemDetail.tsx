@@ -175,9 +175,9 @@ function ItemDetailPage() {
           {showPlus && (
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-brand-700 dark:text-brand-300">
               <button type="button" className="rounded-lg bg-brand-50 px-3 py-2 hover:bg-brand-100 dark:bg-brand-500/15"
-                onClick={() => openPlus({ mode: "TODAY" })}>AI+ 이 업무만 요약</button>
+                onClick={() => openPlus({ mode: "TODAY" })}>AI 이 업무만 요약</button>
               <button type="button" data-testid="plus-reply-item" className="rounded-lg bg-brand-50 px-3 py-2 hover:bg-brand-100 dark:bg-brand-500/15"
-                onClick={() => openPlus({ mode: "REPLY", text: item.request.content })}>AI+ 요청 내용으로 회신 작성</button>
+                onClick={() => openPlus({ mode: "REPLY", text: item.request.content })}>AI 요청 내용으로 회신 작성</button>
             </div>
           )}
 

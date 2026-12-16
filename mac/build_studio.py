@@ -17,7 +17,7 @@ def stage(war, folder):
         names = bundle.namelist()
         if ("WEB-INF/classes/static/index.html" not in names or
                 not any(n.startswith("WEB-INF/classes/kr/ictwork/ai/plus/") and n.endswith(".class") for n in names)):
-            raise ValueError("The WAR must include the web app and Studio classes.")
+            raise ValueError("The WAR must include the web app and OMNIS classes.")
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         copy = Path(tmp) / "omnis.war"
         shutil.copyfile(war, copy)
@@ -25,12 +25,12 @@ def stage(war, folder):
         with copy.open("rb") as f:
             for chunk in iter(lambda: f.read(1024 * 1024), b""):
                 checksum.update(chunk)
-        spec = dict(version="3.0.0", origin="local-build", sha256=checksum.hexdigest())
+        spec = dict(version="3.0.1", origin="local-build", sha256=checksum.hexdigest())
         manifest = Path(tmp) / "release.json"
         manifest.write_text(json.dumps(spec, indent=2) + "\n", encoding="utf8")
         copy.replace(folder / copy.name)
         manifest.replace(folder / manifest.name)
-    print("Studio WAR SHA-256", spec["sha256"])
+    print("OMNIS WAR SHA-256", spec["sha256"])
 
 
 def build():

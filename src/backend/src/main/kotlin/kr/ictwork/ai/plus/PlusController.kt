@@ -78,7 +78,7 @@ class PlusController(
         val global = settings.runtime?.value()
         if (!cloudEnabled || global?.provider != null &&
             (!global.externalAiEnabled || global.externalAiConsentAt.isNullOrBlank())) {
-            throw conflict("PLUS_EXTERNAL_OFF", "외부 전송이 비활성 상태입니다. AI+ 실행 옵션과 관리자의 AI 설정을 확인하세요.")
+            throw conflict("PLUS_EXTERNAL_OFF", "외부 전송이 비활성 상태입니다. AI 실행 옵션과 관리자의 AI 설정을 확인하세요.")
         }
     }
 

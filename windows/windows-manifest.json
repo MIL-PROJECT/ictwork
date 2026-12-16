@@ -1,28 +1,28 @@
 {
-  "version": "3.0.0",
-  "file": "OMNIS-AI-Plus-Studio-Setup.exe",
-  "bytes": 3331482865,
-  "sha256": "ccc3a53bf194db1017b7dd58f89eb70f72895c78257fc7aef256947182bf2440",
+  "version": "3.0.1",
+  "file": "OMNIS-Setup.exe",
+  "bytes": 3331482669,
+  "sha256": "1e4cd2d9b006ce8d856a6d6cf8bcbebfe8d9afc9cd0e05e062e63deb2315f76a",
   "parts": [
     {
-      "name": "OMNIS-Studio-Windows.part01",
-      "bytes": 832870717,
-      "sha256": "ac5540dde73d9799064040e225fa6bd86aa6d9fa4676abae1725cc448ec13a4e"
+      "name": "OMNIS-Windows.part01",
+      "bytes": 832870668,
+      "sha256": "a9d4d1b8c3cdb953477c90b6dcd1f84445c7f7f13b3ce03cea8887845e21fb7c"
     },
     {
-      "name": "OMNIS-Studio-Windows.part02",
-      "bytes": 832870717,
-      "sha256": "88d2c7ad12934f1767c6f4b2cc9ec3090316470af25ce08ae7711f2d96286461"
+      "name": "OMNIS-Windows.part02",
+      "bytes": 832870668,
+      "sha256": "11dd612b8745eddebbc4b4fde9f28592429be20077d1c16f2b5e69e34331aaf3"
     },
     {
-      "name": "OMNIS-Studio-Windows.part03",
-      "bytes": 832870717,
-      "sha256": "7ecdd5671f2b945612cd0d2a50683809f6e30765eb08e95ad9d17b98a760c2cc"
+      "name": "OMNIS-Windows.part03",
+      "bytes": 832870668,
+      "sha256": "1c2ace724426066c67f985cd8eb64517e1cc33eacc303acc024d436bfa773607"
     },
     {
-      "name": "OMNIS-Studio-Windows.part04",
-      "bytes": 832870714,
-      "sha256": "07247cc87559d7a321909079c7011fcf258fbf6427f065560fe1865893c83fb9"
+      "name": "OMNIS-Windows.part04",
+      "bytes": 832870665,
+      "sha256": "67c65f5a393cc79a4bf5b6364e211614968bd327ef185b0ab4202994d0f9305c"
     }
   ]
 }

@@ -249,7 +249,7 @@ export default function RequestForm({
     <button type="button" data-testid="plus-edit-request"
       className="mt-2 rounded-lg bg-brand-50 px-3 py-2 text-xs font-bold text-brand-700 hover:bg-brand-100 dark:bg-brand-500/15 dark:text-brand-300"
       onClick={() => openPlus({ mode: "WRITE", text: content })}>
-      {content.trim() ? "AI+ 요청 내용 다듬기" : "AI+ 요청 초안 작성"}
+      {content.trim() ? "AI 요청 내용 다듬기" : "AI 요청 초안 작성"}
     </button>
   );
   useEffect(() => {
@@ -260,7 +260,7 @@ export default function RequestForm({
         window.alert("초안이 2,000자를 초과합니다. 필요한 부분만 복사해 주세요.");
         return;
       }
-      if (!content.trim() || window.confirm("작성한 내용을 AI+ 초안으로 바꿀까요?")) setContent(text);
+      if (!content.trim() || window.confirm("작성한 내용을 AI 초안으로 바꿀까요?")) setContent(text);
     };
     window.addEventListener("omnis-plus-insert", insert);
     return () => window.removeEventListener("omnis-plus-insert", insert);

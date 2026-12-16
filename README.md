@@ -1,43 +1,37 @@
-# OMNIS AI+ Studio 3.0
+# OMNIS
 
-합성 사내 IT 데이터를 이용해 업무·결재·일정·문서를 조회하고 답변의 근거를 확인하는 데모입니다. 공개 배포판, 소스, 발표 자료와 평가 기록을 이 브랜치에 함께 보관합니다.
+공군 정보통신 체계정비 통합관리체계를 가상 사무실 데이터로 시연합니다. 프린터 지연 문의가 접수되는 과정을 두 역할로 확인하고, AI 업무지원에서 문서 원문과 추천을 대조할 수 있습니다. 실제 부대의 운용 자료는 사용하지 않습니다.
 
-[공개 릴리스](https://github.com/MIL-PROJECT/ictwork/releases/tag/studio-v3.0.0) · [Windows 설치](windows/README.md) · [Mac 시작](mac/README.md) · [소스 빌드와 합성 평가](studio/README.md) · [기존 프로젝트 안내](README.ictwork.md)
+[5분 공개 영상](https://github.com/MIL-PROJECT/ictwork/releases/download/omnis-v3.0.1/OMNIS-public.mp4) · [릴리스](https://github.com/MIL-PROJECT/ictwork/releases/tag/omnis-v3.0.1) · [재현 안내](materials/final/README.md) · [15주차 평가 대응표](materials/final/work/평가대응표.md)
 
-## 바로 시작하기
+## 시작하기
 
 ~~~bash
 git clone --branch feat/omnis-ai-studio-v3 https://github.com/MIL-PROJECT/ictwork.git
 cd ictwork
 ~~~
 
-- **Windows x64**에서는 루트의 PowerShell에서 `.\windows\Get-Installer.ps1`을 실행하세요. 다운로드한 4개 조각과 복원한 설치 파일의 SHA-256을 확인합니다. 완료 후 windows/downloads의 설치 파일을 직접 실행합니다. 기존 작업을 저장하고 실행 중인 앱을 먼저 종료하세요.
-- **Mac**에서는 `bash mac/omnis.sh start` 또는 mac/Start.command를 사용하세요. WAR가 포함되어 있습니다. 첫 실행에서 추가 도구와 모델을 설치합니다. 공통 WAR는 Windows에서 확인했고 macOS 실기기 검증은 남아 있습니다.
-- 로그인 화면에서 **AI+ 체험 시작**을 선택하고 **AI 질의응답 → 통합 업무 분석**에서 “오늘 긴급 업무와 결재 대기, 회의가 겹치는 시간을 정리해 줘”라고 입력합니다. 업무와 일정 링크를 열어 결과를 대조하세요.
+- [Windows x64](windows/README.md)에서는 PowerShell에서 .\windows\Get-Installer.ps1을 실행합니다. 네 조각과 복원한 설치 파일의 SHA-256을 확인한 뒤 windows/downloads/OMNIS-Setup.exe를 실행하세요.
+- [Mac](mac/README.md)에서는 bash mac/omnis.sh start를 사용합니다. 공통 WAR는 포함되어 있습니다. Mac 실기기 설치와 기동은 이번 검증 범위에 포함하지 않았습니다.
+- **시연 시작** 후 **AI 질의응답 → 통합 업무 분석**에 “지난주 프린터 출력 작업은 총 몇 건인가요?”를 입력하세요. 인용 번호로 문서 3행을 열어 합계를 확인하세요. [외부 API](plus/CLOUD.md)는 선택 사항입니다. 개인 자료나 실제 업무 기록을 입력하지 마세요.
 
-데모 계정은 합성 자료 전용입니다. 실제 조직 정보, 사용자 파일, 비밀 정보를 넣지 마세요. [외부 모델](plus/CLOUD.md)은 전송 내용과 비용을 확인한 뒤 사용하세요.
-
-## LLMOps 기말 프로젝트
+## 기말 프로젝트 공개판
 
 | 자료 | 파일 |
-| --- | --- |
-| 발표 자료 | [PDF](materials/submit/OMNIS_기말프로젝트_발표자료.pdf) · [발표자 노트가 포함된 PPTX](materials/work/OMNIS_기말프로젝트_발표자료.pptx) |
-| 시연 영상 | [5분 MP4](materials/work/OMNIS_시연_5분.mp4) · [자막](materials/work/OMNIS_시연_5분.srt) |
-| 보고서 | [PDF](materials/work/OMNIS_기말프로젝트_보고서.pdf) · [DOCX](materials/work/OMNIS_기말프로젝트_보고서.docx) |
-| 발표 대본 | [PDF](materials/work/OMNIS_발표대본_5분.pdf) · [DOCX](materials/work/OMNIS_발표대본_5분.docx) |
-| 묶음과 원자료 | [제출 자료 ZIP](materials/packages/OMNIS_15주차_전체자료.zip) · [전체 자료 폴더](materials) · [실행 증거](materials/evidence) · [로그 및 재현 코드](materials/reproduce) |
-| 제작과 검수 | [실험 도구](capstone) · [평가·문서·영상·패키징 코드](plus) · [촬영 자료](materials/film) · [과제 지시서](materials/brief) · [검토 이력](materials/history) |
+|---|---|
+| 영상과 자막 | [MP4](materials/final/submit/OMNIS_기말프로젝트_발표영상_5분.mp4) · [SRT](materials/final/work/OMNIS_기말프로젝트_발표영상_5분.srt) |
+| 발표자료 | [PDF](materials/final/work/OMNIS_기말프로젝트_발표자료.pdf) · [발표자 노트 포함 PPTX](materials/final/work/OMNIS_기말프로젝트_발표자료.pptx) |
+| 보고서 | [PDF](materials/final/work/OMNIS_기말프로젝트_보고서.pdf) · [DOCX](materials/final/work/OMNIS_기말프로젝트_보고서.docx) |
+| 대본과 질의응답 | [PDF](materials/final/work/OMNIS_발표대본_5분.pdf) · [리허설 기록지](materials/final/work/리허설_기록지.md) |
+| 원자료 | [합성 시험 결과](materials/final/evidence) · [검산 코드](materials/final/audit.py) · [촬영과 편집](plus/FILM.md) |
 
-기록에는 작성자 정보, 기존 로컬 경로와 실험 당시의 저장소 주소가 포함되어 있습니다. 현재 설치 및 업데이트에는 위 공개 브랜치와 공개 릴리스를 사용하세요. 개인 DB, 개인 설정, 실제 계정 인증정보와 세션 키는 배포 대상에서 제외했습니다.
-
-## 평가 기록 재검산
-
-Python 3.9 이상에서 실행할 수 있습니다. 보관된 결과와 파일 해시를 확인합니다.
+예열 후 합성 16문항을 같은 조건에서 교대로 입력했습니다. 기본 질의는 7개, 통합 분석은 16개가 자동 조건을 통과했고 왕복 중앙값은 각각 6 ms, 219.5 ms였습니다. 대기 시간 질문에서 추천한 5행과 직접 근거 4행이 달랐습니다. 의미 정확도와 업무 절감률은 별도 평가가 필요합니다.
 
 ~~~bash
-python materials/reproduce/audit.py
-python studio/check_summary.py
+python materials/final/audit.py
 python mac/test_selfcheck.py
 ~~~
 
-16개 합성 문항에서 기존 질의응답은 7건, 통합 업무 분석은 16건이 자동 조건을 만족했습니다. 조건은 문구, 출처 경로, 자료 없음 처리입니다. 의미 정확도나 실제 업무의 성공률은 별도 검증이 필요합니다. D2에서 직접 답이 있는 행과 다른 행이 추천됐습니다. 외부 API는 모의 응답으로 시험했습니다.
+[소스 빌드](studio/README.md) · [이전 실험 보관 안내](materials/README.md) · [기존 웹 개발 안내](README.ictwork.md)
+
+배포 식별자는 omnis-v3.0.1입니다. 기존 프로필 폴더, 환경변수, DB, API, 브랜치명, 과거 실험 표기는 호환성과 재검산을 위해 유지합니다.

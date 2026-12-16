@@ -1,10 +1,10 @@
-# OMNIS AI+ Studio를 Mac에서 시작하기
+# OMNIS를 Mac에서 시작하기
 
 공개 브랜치를 복제한 후 Finder에서 **mac/Start.command**를 열거나 아래 터미널 명령을 실행하세요. 배포용 WAR가 포함되어 처음부터 소스를 빌드할 필요가 없습니다. Windows에서 공통 WAR를 검증했습니다. 실제 Mac에서의 설치와 실행은 아직 확인하지 않았습니다.
 
 ## 처음 한 번
 
-1. 아래 명령으로 Studio 브랜치를 복제하세요. 이전에 이 브랜치를 사용했다면 변경한 파일을 보존하고 Update.command를 실행하세요.
+1. 아래 명령으로 시연 브랜치를 복제하세요. 이전에 이 브랜치를 사용했다면 변경한 파일을 보존하고 Update.command를 실행하세요.
 2. Apple Silicon Mac에서는 기본 경로의 Homebrew를 사용합니다. Homebrew가 없으면 공식 설치 프로그램 실행 여부를 묻습니다. Mac의 관리자 암호나 GitHub 인증은 본인이 직접 입력하세요. Python 3.9 이상이 필요합니다. Git과 Python 준비 메시지가 나오면 `xcode-select --install`로 Apple Command Line Tools를 설치하고 다시 시작하세요.
 3. 실행기는 mac/bundled 폴더의 WAR와 release.json에 기록된 SHA-256을 대조합니다. 기존 설치를 확인하고 JDK 17, MySQL 8.4, Ollama 중 필요한 도구를 준비합니다. 소스 빌드판에서 사용하던 프로필은 유지됩니다.
 4. 전용 폴더에 [Qwen 2.5 3B](https://ollama.com/library/qwen2.5:3b) 약 1.9GB와 [BGE-M3](https://ollama.com/library/bge-m3) 약 1.2GB를 처음 한 번 내려받습니다. 두 모델은 합계 약 3.1GB입니다. 의존성, DB, 업데이트 전 백업을 위한 여유 공간도 필요합니다. 최초 준비 중에는 터미널을 열어 두세요.
@@ -16,7 +16,7 @@ cd ictwork
 bash mac/omnis.sh start
 ```
 
-일반 체험 버튼은 격리된 합성 데이터의 `bn1-co1-admin` 계정에 연결됩니다. 이 계정은 체험용 고정 암호를 사용하므로 실데이터나 비밀 자료를 넣지 마세요. 시스템 관리자는 `sysadmin`이며 새 프로필을 만들 때 Mac에서 무작위 초기 암호를 생성합니다. 다음 명령으로 **본인의 Mac에서만** 초기 암호를 확인하고 변경하세요. 변경 후 이 파일은 최신 암호를 반영하지 않습니다. 변경한 암호는 재실행과 업데이트 시 보존합니다.
+시연 시작 버튼은 격리된 합성 데이터의 `bn1-co1-admin` 계정에 연결됩니다. 이 계정은 체험용 고정 암호를 사용하므로 실데이터나 비밀 자료를 넣지 마세요. 시스템 관리자는 `sysadmin`이며 새 프로필을 만들 때 Mac에서 무작위 초기 암호를 생성합니다. 다음 명령으로 **본인의 Mac에서만** 초기 암호를 확인하고 변경하세요. 변경 후 이 파일은 최신 암호를 반영하지 않습니다. 변경한 암호는 재실행과 업데이트 시 보존합니다.
 
 ```bash
 open -t "$HOME/Library/Application Support/OMNIS Studio Source/login.txt"
@@ -31,7 +31,7 @@ open -t "$HOME/Library/Application Support/OMNIS Studio Source/login.txt"
 | Check.command | `bash mac/omnis.sh check` | 실행 중인 앱의 화면 파일, 시연 로그인, 인용, 모델과 DB 색인을 점검합니다. |
 | Stop.command | `bash mac/omnis.sh stop` | 이 프로필이 기록한 프로세스의 소유자, 시작 시각과 명령을 확인한 뒤 정상 종료합니다. |
 | Logs.command | `bash mac/omnis.sh logs` | 서비스별 마지막 20줄을 표시합니다. 로그는 공유 전 개인 정보를 직접 확인하세요. |
-| Update.command | `bash mac/omnis.sh update` | Studio 브랜치를 fast-forward로 업데이트하고 새 배포판을 실행합니다. |
+| Update.command | `bash mac/omnis.sh update` | 시연 브랜치를 fast-forward로 업데이트하고 새 배포판을 실행합니다. |
 
 업데이트 전에 입력 중인 내용을 저장하세요. 실행기는 새 WAR 검증을 마치면 기존 서비스를 종료하고 DB, 첨부 자료와 설정을 포함하는 `profile` 폴더를 `backups`에 복사합니다. 그 뒤 새 WAR로 시작합니다. 기존 모델과 이전 WAR는 남습니다. 일반 시작은 Git 업데이트를 강제하지 않습니다. 다른 컴퓨터에서 저장소를 복제해도 개인 DB, 업로드나 API 키가 복제되지는 않습니다.
 

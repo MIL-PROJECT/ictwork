@@ -8,25 +8,25 @@ import { MODEL_OPTIONS, PROVIDER_NAMES, refreshProviders, saveProviderKey, selec
 
 const labels = {
   ko: {
-    provider: "AI+ 제공업체", model: "모델 ID", local: "로컬", cloud: "외부 API", key: "API 키",
+    provider: "AI 제공업체", model: "모델 ID", local: "로컬", cloud: "외부 API", key: "API 키",
     keyHint: "로그인 세션 동안 이 서버의 메모리에만 보관합니다. 로그아웃 또는 세션 만료 시 삭제됩니다.",
     keyInvalid: "공백 없이 영문·숫자·기호로 10~512자를 입력하세요.",
     modelInvalid: "영문·숫자로 시작하는 모델 ID를 입력하세요. 영문·숫자 및 . _ - 기호만 100자까지 허용하며 연속된 점은 제외합니다.",
     modelHint: "목록에서 선택하거나 사용할 모델 ID를 직접 입력하세요.",
     checking: "세션 확인 중", active: "세션 키 등록됨", save: "키 등록", remove: "키 삭제", retry: "상태 확인",
     keyError: "키를 처리하지 못했습니다. 등록 상태를 확인하세요.", sessionError: "키 등록 상태를 확인하지 못했습니다.",
-    off: "외부 전송이 꺼져 있습니다. AI+ 실행 옵션과 관리자의 AI 설정을 확인하세요.",
+    off: "외부 전송이 꺼져 있습니다. AI 실행 옵션과 관리자의 AI 설정을 확인하세요.",
     usage: "외부 호출", max: "이번 세션의 외부 호출 한도에 도달했습니다.",
   },
   en: {
-    provider: "AI+ provider", model: "Model ID", local: "Local", cloud: "External API", key: "API key",
+    provider: "AI provider", model: "Model ID", local: "Local", cloud: "External API", key: "API key",
     keyHint: "Held in server memory until you sign out or the session expires.",
     keyInvalid: "Use 10–512 printable ASCII characters without spaces.",
     modelInvalid: "Use up to 100 letters, digits, dots, underscores or hyphens. Start with a letter or digit and avoid consecutive dots.",
     modelHint: "Choose a suggestion or enter a model ID.",
     checking: "Checking session", active: "Session key added", save: "Add key", remove: "Clear key", retry: "Check status",
     keyError: "Could not update the key. Check the session status.", sessionError: "Could not check the session key status.",
-    off: "External calls are disabled. Check the AI+ launch options and the administrator’s AI settings.",
+    off: "External calls are disabled. Check the AI launch options and the administrator’s AI settings.",
     usage: "External calls", max: "External call limit reached for this session.",
   },
 };

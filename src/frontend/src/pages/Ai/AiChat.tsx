@@ -47,7 +47,7 @@ export default function AiChat() {
   const { t: tf } = useTranslation("frameAdmin");
   const { state: busy, ask, stop } = useAiAsk();
   const { ref: viewportRef, height: panelHeight } = useViewportPanel();
-  // AI+가 켜진 서버면 AI+ 홈이 첫 탭·기본 탭. 사용자가 탭을 고르기 전까지는 서버 설정에 따라 정한다
+  // AI가 켜진 서버면 AI 홈이 첫 탭·기본 탭. 사용자가 탭을 고르기 전까지는 서버 설정에 따라 정한다
   const plus = usePlusConfig();
   const plusCopy = UI_COPY[plusLang(i18n.resolvedLanguage ?? i18n.language)];
   const [chosen, setMode] = useState<"plus" | "chat" | "analysis" | null>(null);
@@ -251,7 +251,7 @@ export default function AiChat() {
           <button type="button" aria-pressed={mode === "chat"} onClick={() => setMode("chat")}>{plus.enabled ? plusCopy.legacy : t("workspace.chat")}</button>
           <button type="button" aria-pressed={mode === "analysis"} onClick={() => setMode("analysis")}>{t("workspace.analysis")}</button>
         </div>
-        {/* 기존 질의응답과 분석은 AI+ 모델 선택과 별개로 표시한다. */}
+        {/* 기존 질의응답과 분석은 AI 모델 선택과 별개로 표시한다. */}
         {mode !== "plus" && status?.provider && <p className="ai-provider" title={status.model} role="status">{mode === "analysis" ? t("workspace.localAnalysis") : `${status.provider} · ${status.model}`}</p>}
       </div>
       {mode !== "plus" && unreachable && (

@@ -1,0 +1,15 @@
+{
+  "scene": "overview",
+  "marks": {
+    "board": 2.151,
+    "systems": 5.296,
+    "calendar": 10.428,
+    "people": 13.626,
+    "equipment": 16.804,
+    "docs": 20.012,
+    "approval": 23.223,
+    "tasks": 26.404,
+    "end": 27.757
+  },
+  "events": {}
+}

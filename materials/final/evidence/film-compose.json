@@ -1,0 +1,16 @@
+{
+  "scene": "compose",
+  "marks": {
+    "composeQ": 4.31,
+    "composeDraft": 6.203,
+    "edited": 6.801,
+    "insert": 9.142,
+    "end": 10.448
+  },
+  "events": {
+    "5.145": [
+      "ai/plus",
+      200
+    ]
+  }
+}

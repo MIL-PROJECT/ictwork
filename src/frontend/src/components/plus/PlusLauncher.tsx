@@ -11,7 +11,7 @@ import { PLUS_OPEN_EVENT, PLUS_TEXT_LIMIT, isPlusMode, type PlusMode, type PlusO
 import { MODE_COPY, UI_COPY, plusLang, recommendMode } from "./plusModes";
 
 /**
- * 상단바 [AI+] 단추와 작업 패널. 일반 화면 어디서든 열고, 지금 화면에 맞는 모드를 먼저 고른다.
+ * 상단바 [AI] 단추와 작업 패널. 일반 화면 어디서든 열고, 지금 화면에 맞는 모드를 먼저 고른다.
  * window 'omnis-plus' 이벤트({mode,text})로도 열린다. 내용 없는 이벤트는 열기/닫기 전환
  */
 export default function PlusLauncher() {

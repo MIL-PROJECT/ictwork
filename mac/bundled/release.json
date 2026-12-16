@@ -1,6 +1,6 @@
 {
-  "url": "https://github.com/MIL-PROJECT/ictwork/releases/download/studio-v3.0.0/omnis.war",
-  "sha256": "e444201e451dddb55476f02704ebb1213c106e8c3207099b35a2127823d05e6c",
-  "version": "3.0.0",
+  "url": "https://github.com/MIL-PROJECT/ictwork/releases/download/omnis-v3.0.1/omnis.war",
+  "sha256": "084a81b20c3ea32e83aa03835ba100768093e77128294f0985cd365b82a859ee",
+  "version": "3.0.1",
   "origin": "studio-release"
 }

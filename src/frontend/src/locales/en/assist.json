@@ -1,5 +1,5 @@
 {
-  "button": "AI Assist",
+  "button": "Page assistant",
   "filled": "Filled by AI",
   "source": "Source:",
   "off": "This feature is not supported on this server.",
@@ -14,7 +14,7 @@
   "yes": "Yes",
   "no": "No",
   "panel": {
-    "title": "AI Assist",
+    "title": "Page assistant",
     "openList": "Past conversations",
     "closeList": "Hide",
     "conversations": "Continue a past conversation",

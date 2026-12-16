@@ -1,6 +1,6 @@
 import { apiFetch } from "@/api/client";
 
-// AI+ 서버 호출 (plus/CONTRACT.md 공통 계약). 결과는 화면 상태에만 두고 저장소(localStorage 등)에 남기지 않는다
+// AI 서버 호출 (plus/CONTRACT.md 공통 계약). 결과는 화면 상태에만 두고 저장소(localStorage 등)에 남기지 않는다
 
 export const PLUS_MODES = ["TODAY", "APPROVAL", "SCHEDULE", "PEOPLE", "ASSET", "DOCS", "OPS", "DIAGRAM", "WRITE", "MINUTES", "REPLY", "ASK"] as const;
 export type PlusMode = (typeof PLUS_MODES)[number];
@@ -137,7 +137,7 @@ export interface PlusOpenDetail { mode?: string; text?: string }
 export const PLUS_OPEN_EVENT = "omnis-plus";
 export const PLUS_INSERT_EVENT = "omnis-plus-insert";
 
-/** 다른 화면에서 AI+를 여는 방법 (window 이벤트) */
+/** 다른 화면에서 AI를 여는 방법 (window 이벤트) */
 export function openPlus(detail: PlusOpenDetail = {}) {
   window.dispatchEvent(new CustomEvent<PlusOpenDetail>(PLUS_OPEN_EVENT, { detail }));
 }

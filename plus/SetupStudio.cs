@@ -11,9 +11,9 @@ using System.Drawing;
 using System.Diagnostics;
 using System.Reflection;
 
-[assembly: AssemblyTitle("OMNIS AI+ Studio Local Demo Setup")]
-[assembly: AssemblyProduct("OMNIS AI+ Studio")]
-[assembly: AssemblyVersion("3.0.0.0")]
+[assembly: AssemblyTitle("OMNIS Local Demo Setup")]
+[assembly: AssemblyProduct("OMNIS")]
+[assembly: AssemblyVersion("3.0.1.0")]
 internal static class Setup {
     static readonly string local=Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
     static readonly string root=Path.Combine(local,"Programs","OMNIS AI Plus Studio");
@@ -46,10 +46,11 @@ internal static class Setup {
                 throw new Exception("파일 검증에 실패했습니다. 원본 설치 파일을 확인하세요.");
         }
     }
-    // Restrict in-place updates to the two known Studio 2.1 binaries. Unknown installations fail closed.
+    // Restrict in-place updates to the known 3.0.0 binaries. Unknown installations fail closed.
     static readonly Dictionary<string,string> previous = new Dictionary<string,string> {
-        {"resources/ictwork.war","bc6b49b64d33147651879e27ee47340158ea759e7b21c2e20442f8d783c52439"},
-        {"resources/app/package.json","3b2c67840fe0f712bae4bd79f081b7ff028c8e1316eec1a259df76639dba6241"}
+        {"resources/app/main.cjs","7220a51e8b181ff6610f6451cf677e04dbadcfec255c179012be64de842c7a0d"},
+        {"resources/ictwork.war","e444201e451dddb55476f02704ebb1213c106e8c3207099b35a2127823d05e6c"},
+        {"resources/app/package.json","ffadcbc1d392c5d892e5a7c7bdc82f95b6f6a606be3fe47aa1cdfbff50f2b3e2"}
     };
     static string FileHash(string file) {
         using(var sha=SHA256.Create())
@@ -59,7 +60,7 @@ internal static class Setup {
     static void Upgrade(string exe,string stage,List<string> changed) {
         foreach(var p in Process.GetProcessesByName("OMNIS")) using(p) {
             if (!p.HasExited && String.Equals(p.MainModule.FileName,exe,StringComparison.OrdinalIgnoreCase))
-                throw new Exception("작업을 저장하고 OMNIS AI+ Studio를 종료한 후 다시 시도하세요.");
+                throw new Exception("작업을 저장하고 OMNIS를 종료한 후 다시 시도하세요.");
         }
         var done=new Stack<string>();
         string backup=stage+".backup";
@@ -78,7 +79,7 @@ internal static class Setup {
             }
             throw;
         }
-        File.AppendAllText(log,DateTime.Now.ToString("s")+" Studio backup "+backup+Environment.NewLine);
+        File.AppendAllText(log,DateTime.Now.ToString("s")+" OMNIS backup "+backup+Environment.NewLine);
     }
     static void Install() {
         string stage=root+".stage-"+Guid.NewGuid().ToString("N");
@@ -87,7 +88,7 @@ internal static class Setup {
         if(installed && !File.Exists(Path.Combine(root,"resources","studio.flag"))) throw new Exception("다른 설치 폴더가 있습니다. 변경하지 않았습니다.");
         var type=Type.GetTypeFromProgID("WScript.Shell");
         dynamic shell=Activator.CreateInstance(type);
-        string linkPath=Path.Combine(desktop,"OMNIS AI+ Studio.lnk");
+        string linkPath=Path.Combine(desktop,"OMNIS (시연).lnk");
         dynamic link=shell.CreateShortcut(linkPath);
         if(File.Exists(linkPath) && !String.Equals((string)link.TargetPath,exe,StringComparison.OrdinalIgnoreCase))
             throw new Exception("동일한 이름의 다른 바로 가기가 있습니다. 변경하지 않았습니다.");
@@ -110,7 +111,7 @@ internal static class Setup {
                 string name=e.FullName;
                 if(name=="SHA256SUMS")continue;
                 string file=Check(installed?root:stage,name);
-                Update("OMNIS AI+ Studio   ·   "+(installed?"기존 설치 검증":"압축 해제 및 검증")+"   "+(100*done/total)+"%",(int)(100*done/total));
+                Update("OMNIS   ·   "+(installed?"기존 설치 검증":"압축 해제 및 검증")+"   "+(100*done/total)+"%",(int)(100*done/total));
                 if(installed && previous.ContainsKey(name) && previous[name]!=hashes[name] && FileHash(file)==previous[name]) {
                     changed.Add(name);
                     file=Check(stage,name);
@@ -134,7 +135,7 @@ internal static class Setup {
             else if(changed.Count>0) Upgrade(exe,stage,changed);
         }
         link.TargetPath=exe;link.WorkingDirectory=root;link.IconLocation=Path.Combine(root,"resources","app","omnis.ico");
-        link.Description="OMNIS AI+ Studio  |  로컬 모델과 가상 업무 데이터";link.Save();
+        link.Description="OMNIS  |  로컬 모델과 가상 업무 데이터";link.Save();
         if(!File.Exists(linkPath) || !File.Exists(exe))throw new Exception("바로 가기 생성 실패");
         Update("설치 완료",100);
         File.AppendAllText(log,DateTime.Now.ToString("s")+" verified "+exe+Environment.NewLine);
@@ -147,8 +148,8 @@ internal static class Setup {
             if(!first)return 2;
             try {
                 if(!quiet) {
-                    if(MessageBox.Show("OMNIS AI+ Studio를 설치 또는 업데이트하고 바탕 화면에 바로 가기를 만듭니다.\n기존 OMNIS와 별도의 시연 데이터를 사용합니다.\n\n"+root,"OMNIS AI+ Studio 설치",MessageBoxButtons.OKCancel,MessageBoxIcon.Information)!=DialogResult.OK)return 3;
-                    form=new Form {Text="OMNIS AI+ Studio 설치",ClientSize=new Size(465,106),StartPosition=FormStartPosition.CenterScreen,ControlBox=false,FormBorderStyle=FormBorderStyle.FixedDialog};
+                    if(MessageBox.Show("OMNIS를 설치 또는 업데이트하고 바탕 화면에 바로 가기를 만듭니다.\n독립 시연 프로필을 사용합니다. 기존 시연 데이터는 유지됩니다.\n\n"+root,"OMNIS 설치",MessageBoxButtons.OKCancel,MessageBoxIcon.Information)!=DialogResult.OK)return 3;
+                    form=new Form {Text="OMNIS 설치",ClientSize=new Size(465,106),StartPosition=FormStartPosition.CenterScreen,ControlBox=false,FormBorderStyle=FormBorderStyle.FixedDialog};
                     label=new Label {Left=24,Top=22,Width=420,Height=30};
                     progress=new ProgressBar {Left=24,Top=59,Width=417,Height=16};
                     form.Controls.Add(label);form.Controls.Add(progress);form.Show();
@@ -156,7 +157,7 @@ internal static class Setup {
                 Install();
                 if(!quiet) {
                     form.Close();
-                    if(MessageBox.Show("바탕 화면에 OMNIS AI+ Studio가 설치됐습니다. 지금 실행할까요?","설치 완료",MessageBoxButtons.YesNo)==DialogResult.Yes)
+                    if(MessageBox.Show("바탕 화면에 OMNIS가 설치됐습니다. 지금 실행할까요?","설치 완료",MessageBoxButtons.YesNo)==DialogResult.Yes)
                         Process.Start(Path.Combine(root,"OMNIS.exe"));
                 }
                 return 0;

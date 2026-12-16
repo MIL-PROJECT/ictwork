@@ -1,0 +1,25 @@
+{
+  "scene": "preview",
+  "marks": {
+    "localMode": 1.651,
+    "provider": 3.225,
+    "preview": 6.76,
+    "cancelled": 11.081,
+    "end": 11.081
+  },
+  "events": {
+    "2.004": [
+      "ai/plus/key",
+      200
+    ],
+    "5.019": [
+      "ai/plus/agent/preview",
+      200
+    ],
+    "9.771": [
+      "ai/plus/key",
+      200
+    ]
+  },
+  "externalCalls": 0
+}

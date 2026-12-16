@@ -77,7 +77,7 @@ export default function AppSidebar() {
           </span>
           {showText && <span className={cn("flex flex-col", isMobileOpen ? "w-[120px]" : "w-40")}>
             <strong className="text-[20px] font-extrabold leading-[1.1] tracking-[-0.3px] text-brand-500 dark:text-white">OMNIS</strong>
-            <span className="mt-0.5 truncate text-[11px] text-gray-400">{t("sidebar.brandSub")}</span>
+            <span className="mt-0.5 whitespace-normal break-keep text-[11px] leading-[13px] text-gray-500 dark:text-gray-400">{t("sidebar.brandSub")}</span>
           </span>}
         </Link>
         {isMobileOpen && <button type="button" onClick={closeMobile} aria-label={t("common.close")} className="ms-auto rounded-lg p-1.5"><CloseIcon className="size-5" /></button>}

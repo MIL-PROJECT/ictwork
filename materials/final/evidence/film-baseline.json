@@ -1,0 +1,13 @@
+{
+  "scene": "baseline",
+  "marks": {
+    "baseline": 5.909,
+    "end": 7.713
+  },
+  "events": {
+    "3.83": [
+      "ai/plus",
+      200
+    ]
+  }
+}

@@ -112,7 +112,7 @@ function status(title, detail = '') {
 }
 
 async function start() {
-  if (plusEdition && bundledFinalDataset) throw new Error('AI+는 독립 시연 DB만 사용합니다.');
+  if (plusEdition && bundledFinalDataset) throw new Error('OMNIS 시연판은 독립 시연 DB만 사용합니다.');
   fs.mkdirSync(state, { recursive: true });
   const config = path.join(state, 'credentials.json');
   if (!fs.existsSync(config)) {
@@ -135,7 +135,7 @@ async function start() {
       OLLAMA_MAX_LOADED_MODELS: '1', OLLAMA_NUM_PARALLEL: '1', OLLAMA_CONTEXT_LENGTH: '4096', OLLAMA_KEEP_ALIVE: '10m',
     });
   }
-  status(plusEdition ? 'OMNIS AI+ 시작 중' : 'OMNIS 시작 중', '시연 데이터베이스를 준비하고 있습니다.');
+  status('OMNIS 시작 중', '시연 데이터베이스를 준비하고 있습니다.');
   const initialized = path.join(state, 'mysql-initialized');
   if (!fs.existsSync(initialized)) {
     await writeMysqlOptions();
@@ -307,7 +307,7 @@ if (!app.requestSingleInstanceLock()) {
   void app.whenReady().then(() => {
     window = new BrowserWindow({
       show: !(development && process.env.OMNIS_DEV_HEADLESS === '1'),
-      width: 1440, height: 950, title: studio ? 'OMNIS AI+ Studio' : plusEdition ? 'OMNIS AI+  ·  로컬 체험판' : 'OMNIS', icon: path.join(__dirname, 'omnis.ico'),
+      width: 1440, height: 950, title: 'OMNIS', icon: path.join(__dirname, 'omnis.ico'),
       webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
     });
     window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));

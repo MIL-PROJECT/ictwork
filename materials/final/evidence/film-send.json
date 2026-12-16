@@ -1,0 +1,18 @@
+{
+  "scene": "send",
+  "marks": {
+    "create": 1.686,
+    "form": 6.003,
+    "entry": 9.612,
+    "confirm": 11.326,
+    "sent": 13.911,
+    "mine": 16.028,
+    "end": 17.833
+  },
+  "events": {
+    "12.834": [
+      "work/requests",
+      201
+    ]
+  }
+}
