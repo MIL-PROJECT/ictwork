@@ -1,4 +1,4 @@
-﻿"""Offline check of the recorded OMNIS observations. Requires Python 3.9+."""
+"""Offline check of the recorded OMNIS observations. Requires Python 3.9+."""
 import hashlib, json, statistics
 from pathlib import Path
 E=Path(__file__).resolve().parent/'evidence'
@@ -61,5 +61,20 @@ for v,want in [('A',(23,0)),('C',(24,4))]:
     assert pair==want
 tests=read('tests')
 assert sum(t['tests'] for t in tests)==63 and not sum(t['failures']+t['errors']+t['skipped'] for t in tests)
-print('63 tests passed, local preview only. Archived observations checked without running the model.')
-
+trial=read('film-openai')
+runs=trial['attempts']
+assert [r['sessionAfterClear']['used'] for r in runs]==[4,1]
+assert all(r['sessionAfterClear']['configured']==[] for r in runs)
+records={k:v for r in runs for k,v in r['results'].items()}
+assert list(records)==['apiBrief','apiFollow','apiDoc','apiWriteFirst','apiWrite']
+for k,v in records.items():
+    assert v['provider']=='OPENAI' and v['model']=='gpt-4.1-mini'
+    assert v['preview_sha256']==hashlib.sha256(trial['previewText'][k].encode('utf8')).hexdigest()
+assert [x['status'] for x in records.values()]==[200,200,200,409,200]
+assert [x.get('elapsedMs') for x in records.values()]==[4123,2882,558,None,1350]
+assert records['apiWriteFirst']['code']=='PLUS_OUTPUT'
+assert '목요일' in records['apiWrite']['draft']
+assert '내 차례 2건' in records['apiFollow']['draft']
+assert all(x in records['apiBrief']['draft'] for x in ('미완료 긴급 2건','내 차례 2건','30분'))
+printer(records['apiDoc'])
+print('63 test results verified. Archived OpenAI demo: 5 approvals, 4 accepted, 1 rejected by OMNIS, 2 sessions cleared. Offline check only.')

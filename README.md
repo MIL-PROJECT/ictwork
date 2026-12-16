@@ -2,7 +2,7 @@
 
 공군 정보통신 체계정비 통합관리체계를 가상 사무실 데이터로 시연합니다. 프린터 지연 문의가 접수되는 과정을 두 역할로 확인하고, AI 업무지원에서 문서 원문과 추천을 대조할 수 있습니다. 실제 부대의 운용 자료는 사용하지 않습니다.
 
-[5분 공개 영상](https://github.com/MIL-PROJECT/ictwork/releases/download/omnis-v3.0.1/OMNIS-public.mp4) · [릴리스](https://github.com/MIL-PROJECT/ictwork/releases/tag/omnis-v3.0.1) · [재현 안내](materials/final/README.md) · [15주차 평가 대응표](materials/final/work/평가대응표.md)
+[5분 공개 영상](https://github.com/MIL-PROJECT/ictwork/releases/download/omnis-w15-openai/OMNIS-public.mp4) · [발표 자료](https://github.com/MIL-PROJECT/ictwork/releases/tag/omnis-w15-openai) · [설치 파일](https://github.com/MIL-PROJECT/ictwork/releases/tag/omnis-v3.0.1) · [재현 안내](materials/final/README.md) · [15주차 평가 대응표](materials/final/work/평가대응표.md)
 
 ## 시작하기
 
@@ -25,7 +25,9 @@ cd ictwork
 | 대본과 질의응답 | [PDF](materials/final/work/OMNIS_발표대본_5분.pdf) · [리허설 기록지](materials/final/work/리허설_기록지.md) |
 | 원자료 | [합성 시험 결과](materials/final/evidence) · [검산 코드](materials/final/audit.py) · [촬영과 편집](plus/FILM.md) |
 
-예열 후 합성 16문항을 같은 조건에서 교대로 입력했습니다. 기본 질의는 7개, 통합 분석은 16개가 자동 조건을 통과했고 왕복 중앙값은 각각 6 ms, 219.5 ms였습니다. 대기 시간 질문에서 추천한 5행과 직접 근거 4행이 달랐습니다. 의미 정확도와 업무 절감률은 별도 평가가 필요합니다.
+영상 01:30에 모델 선택 창을 엽니다. 실제 OpenAI 시연에서는 gpt-4.1-mini로 합성 자료만 5건 전송해 4건을 채택했습니다. 첫 초안은 OMNIS의 응답 검증에서 차단됐습니다. [기록](materials/final/evidence/film-openai.json)에는 두 세션의 키 삭제 확인도 포함합니다. 폐쇄망용 독자 파운데이션 모델은 도입 제안입니다.
+
+별도 로컬 시험에서 예열 후 합성 16문항을 같은 조건에서 교대로 입력했습니다. 기본 질의는 7개, 통합 분석은 16개가 자동 조건을 통과했고 왕복 중앙값은 각각 6 ms, 219.5 ms였습니다. 대기 시간 질문에서 추천한 5행과 직접 근거 4행이 달랐습니다. 의미 정확도와 업무 절감률은 별도 평가가 필요합니다.
 
 ~~~bash
 python materials/final/audit.py
