@@ -2,9 +2,17 @@
 
 공군 정보통신 체계정비 통합관리체계의 사용자 흐름을 합성 사무 자료로 시연한다. 영상에는 AI 합성 내레이션이 들어 있다. 실제 부대의 서비스, 운용 기록이나 배포 사례를 포함하지 않는다.
 
+## 발표자료 열기
+
+[PPTX](https://github.com/MIL-PROJECT/ictwork/releases/download/omnis-w15-design/OMNIS-presentation.pptx) · [HTML](https://github.com/MIL-PROJECT/ictwork/releases/download/omnis-w15-design/OMNIS-presentation.html) · [PDF](https://github.com/MIL-PROJECT/ictwork/releases/download/omnis-w15-design/OMNIS-presentation.pdf)
+
+본문 13장과 질의응답용 부록 4장으로 구성했다. PPTX와 HTML에는 5분 영상의 구간별 대본과 출처가 들어 있다. HTML은 내려받아 브라우저에서 열면 인터넷 없이도 발표할 수 있다. 방향키로 이동하고 F로 전체 화면, O로 목차, N으로 발표자 노트를 연다. 노트는 현재 화면에 표시된다.
+
+이번 발표자료의 태그는 omnis-w15-design이다. 시연 영상과 실행 기록은 omnis-w15-astra 버전을 유지했다. 발표자료에 사용한 블랙이글스 사진은 미 공군 Tabatha Chapman이 촬영했다. [표지 사진](https://commons.wikimedia.org/wiki/File:CSAF_attends_Sacheon_ADEX_2026_(10053569).jpg)과 [결론 사진](https://commons.wikimedia.org/wiki/File:CSAF_attends_Sacheon_ADEX_2026_(10053571).jpg)은 발표 화면에 맞춰 일부를 사용했다. 글꼴은 [Pretendard](https://github.com/orioncactus/pretendard/tree/v1.3.9)다.
+
 ## 영상과 확인할 증거
 
-[공개 영상 다운로드](https://github.com/MIL-PROJECT/ictwork/releases/download/omnis-w15-astra/OMNIS-public.mp4) · [소스와 실행 환경](https://github.com/MIL-PROJECT/ictwork/tree/omnis-w15-astra) · [배포 파일](https://github.com/MIL-PROJECT/ictwork/releases/tag/omnis-w15-astra)
+[공개 영상 다운로드](https://github.com/MIL-PROJECT/ictwork/releases/download/omnis-w15-design/OMNIS-public.mp4) · [소스와 실행 환경](https://github.com/MIL-PROJECT/ictwork/tree/omnis-w15-astra) · [배포 파일](https://github.com/MIL-PROJECT/ictwork/releases/tag/omnis-w15-design)
 
 이 링크는 이름과 개인 복무 소개를 제외한 공개판이다. 학교 제출은 본인용 submit 폴더의 MP4 한 편을 기준으로 한다. 과제 원본과 공개판은 파일 해시가 다르다.
 

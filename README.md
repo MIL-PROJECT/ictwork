@@ -2,7 +2,7 @@
 
 공군 정보통신 체계정비 통합관리체계를 가상 사무실 데이터로 시연합니다. 요청자는 정비 진행 상황을 이력에서 바로 확인합니다. 담당자는 AI 업무지원으로 관련 기록을 모아 보고, 추천된 근거를 원문과 대조할 수 있습니다. 실제 부대의 운용 자료는 사용하지 않습니다.
 
-[5분 공개 영상](https://github.com/MIL-PROJECT/ictwork/releases/download/omnis-w15-astra/OMNIS-public.mp4) · [발표 자료](https://github.com/MIL-PROJECT/ictwork/releases/tag/omnis-w15-astra) · [설치 파일](https://github.com/MIL-PROJECT/ictwork/releases/tag/omnis-v3.0.1) · [재현 안내](materials/final/README.md) · [15주차 평가 대응표](materials/final/work/평가대응표.md)
+[5분 공개 영상](https://github.com/MIL-PROJECT/ictwork/releases/download/omnis-w15-design/OMNIS-public.mp4) · [발표 자료](https://github.com/MIL-PROJECT/ictwork/releases/tag/omnis-w15-design) · [설치 파일](https://github.com/MIL-PROJECT/ictwork/releases/tag/omnis-v3.0.1) · [재현 안내](materials/final/README.md) · [15주차 평가 대응표](materials/final/work/평가대응표.md)
 
 ## 시작하기
 
@@ -20,7 +20,7 @@ cd ictwork
 | 자료 | 파일 |
 |---|---|
 | 영상과 자막 | [MP4](materials/final/submit/OMNIS_기말프로젝트_발표영상_5분.mp4) · [SRT](materials/final/work/OMNIS_기말프로젝트_발표영상_5분.srt) |
-| 발표자료 | [PDF](materials/final/work/OMNIS_기말프로젝트_발표자료.pdf) · [발표자 노트 포함 PPTX](materials/final/work/OMNIS_기말프로젝트_발표자료.pptx) |
+| 발표자료 | [PDF](materials/final/work/OMNIS_기말프로젝트_발표자료.pdf) · [발표자 노트 포함 PPTX](materials/final/work/OMNIS_기말프로젝트_발표자료.pptx) · [오프라인 HTML](https://github.com/MIL-PROJECT/ictwork/releases/download/omnis-w15-design/OMNIS-presentation.html) |
 | 보고서 | [PDF](materials/final/work/OMNIS_기말프로젝트_보고서.pdf) · [DOCX](materials/final/work/OMNIS_기말프로젝트_보고서.docx) |
 | 대본과 질의응답 | [PDF](materials/final/work/OMNIS_발표대본_5분.pdf) · [리허설 기록지](materials/final/work/리허설_기록지.md) |
 | 원자료 | [합성 시험 결과](materials/final/evidence) · [검산 코드](materials/final/audit.py) · [촬영과 편집](plus/FILM.md) |
